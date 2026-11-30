@@ -2033,6 +2033,7 @@ void answer_tarot(int cn, int co, int m)
 			if (n = ch[co].data[PCD_COMPANION])  answer_transfer(n, co, 0);
 			if (n = ch[co].data[PCD_SHADOWCOPY]) answer_transfer(n, co, 0);
 			remove_all_spells(co, 0);
+			do_swap_send_info(co, in, 0);
 		}
 		else if (SEASON_CHECK(co, in)) ;
 		else
