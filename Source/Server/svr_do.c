@@ -18073,7 +18073,6 @@ void do_swap_send_info(int cn, int in, int in2)
 		if (IS_SANEITEM(z)) switch (it[z].temp)
 		{
 			case IT_CH_EMPRESS:  ch_update_skill_terminology(cn, 11); break;
-			case IT_CH_PREIST_R: ch_update_skill_terminology(cn, 12); break;
 			case IT_WP_THEWALL:  ch_update_skill_terminology(cn, 16); break;
 			case IT_CH_EMPEROR:  ch_update_skill_terminology(cn, 19); break;
 			case IT_CH_TOWER:    ch_update_skill_terminology(cn, 20); break;

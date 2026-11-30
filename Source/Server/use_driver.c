@@ -9273,6 +9273,7 @@ int shrine_of_change(int cn, int in)
 		if (co = ch[cn].data[PCD_COMPANION])  answer_transfer(co, cn, 0);
 		if (co = ch[cn].data[PCD_SHADOWCOPY]) answer_transfer(co, cn, 0);
 		remove_all_spells(cn, 0);
+		do_swap_send_info(cn, in3, in2);
 		ch[cn].misc_action = DR_IDLE;
 		return 0;
 	}

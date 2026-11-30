@@ -1716,7 +1716,6 @@ void plr_update_skill_terminology(int nr, int n)
 	xsend(nr, buf,  8);
 	
 	if (n==11 && do_get_iflag(cn, SF_EMPRESS))    alt = 1; // Magic Shield -> Magic Shell
-	if (n==12 && do_get_iflag(cn, SF_PREIST_R))   alt = 1; // Tactics invert
 	if (n==16 && do_get_iflag(cn, SF_SHIELDBASH)) alt = 1; // Shield -> Shield Bash
 	if (n==19 && do_get_iflag(cn, SF_EMPEROR))    alt = 1; // Slow -> Greater Slow
 	if (n==20 && do_get_iflag(cn, SF_TOWER))      alt = 1; // Curse -> Greater Curse
