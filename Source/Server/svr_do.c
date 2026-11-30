@@ -12407,15 +12407,15 @@ void really_update_char(int cn)
 	
 	critical_b *= 100;
 	
-	critical_b += critical_b * (critical_c + ava_crit)/100;
-	
 	if (B_SK(cn, SK_PRECISION))
 	{
 		n = T_SKAL_SK(cn, 7)*2 + TC_SK(cn, 31);    // (Skal) Nocturne
-		n = more(skill[SK_PRECISION], M_AT(cn, AT_AGL)*n, 20);
+		n = more(skill[SK_PRECISION]*2, M_AT(cn, AT_AGL)*n, 20);
 		
-		critical_b += critical_b * n / PREC_CAP;
+		critical_c += critical_b * n / 200;
 	}
+	
+	critical_b += critical_b * (critical_c + ava_crit)/100;
 	
 	critical_b = more(critical_b, do_get_ieffect(cn, VF_EN_MORECRIT), 1);
 	
