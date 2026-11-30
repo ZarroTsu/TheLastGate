@@ -2040,6 +2040,7 @@ int add_spell(int cn, int new_in)
 				//chlog(cn,"Immunize true (%d)", old_temp);
 				if (old_temp==SK_DISPEL2)
 					do_char_log(cn, 0, "The magic didn't work!\n");
+				bu[new_in].used = USE_EMPTY;
 				return 0;
 			}
 		}
@@ -2211,7 +2212,7 @@ int add_spell(int cn, int new_in)
 				if ((ch[cn].flags & CF_OVERRIDE) && bu[new_in].data[0]==cn &&
 					(new_temp==SK_BLESS  || new_temp==SK_PROTECT || new_temp==SK_ENHANCE || new_temp==SK_MSHIELD || 
 					 new_temp==SK_MSHELL || new_temp==SK_HASTE   || new_temp==SK_ZEPHYR  || new_temp==SK_PULSE   || 
-					 new_temp==SK_PULSE2 || new_temp==SK_WARCRY3))
+					 new_temp==SK_PULSE2 || new_temp==SK_WARCRY3 || new_temp==SK_FOCUS))
 				{
 					bu[old_in].used = USE_EMPTY;
 					ch[cn].spell[n] = 0;
@@ -2221,7 +2222,7 @@ int add_spell(int cn, int new_in)
 				if (IS_PLAYER_GC(cn) && (ch[CN_OWNER(cn)].flags & CF_OVERRIDE) && bu[new_in].data[0]==CN_OWNER(cn) &&
 					(new_temp==SK_BLESS  || new_temp==SK_PROTECT || new_temp==SK_ENHANCE || new_temp==SK_MSHIELD || 
 					 new_temp==SK_MSHELL || new_temp==SK_HASTE   || new_temp==SK_ZEPHYR  || new_temp==SK_PULSE   || 
-					 new_temp==SK_PULSE2 || new_temp==SK_WARCRY3))
+					 new_temp==SK_PULSE2 || new_temp==SK_WARCRY3 || new_temp==SK_FOCUS))
 				{
 					bu[old_in].used = USE_EMPTY;
 					ch[cn].spell[n] = 0;
@@ -2539,6 +2540,7 @@ int cast_a_spell(int cn, int co, int in, int debuff, int msg)
 			{
 				if (msg>0) // don't log AoE spells or 'secondary' debuffs
 					do_char_log(cn, 1, "%s neutralized the %s's effect.\n", bu[in2].name, splog[temp].ref);
+				bu[in].used = USE_EMPTY;
 				return 0;
 			}
 		}

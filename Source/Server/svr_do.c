@@ -9717,7 +9717,9 @@ int do_hurt(int cn, int co, int dam, int type)
 		// cn is the owner of the thorns
 		// dam is equal to the thorns score of the cn
 		
-		dam = max(0, dam - max(0, ch[co].to_parry - ch[cn].to_hit)/2);
+		n = ch[cn].to_hit + (IS_PLAYER(cn)?20:0);
+		
+		dam = max(0, dam - max(0, ch[co].to_parry - n)/2);
 		dam = dam * DAM_MULT_THORNS;
 		dam = dam * ch[co].dmg_reduction / 10000;
 		dam = max(0, dam - RANDOM(dam/4) - RANDOM(dam/4) - RANDOM(dam/4));
