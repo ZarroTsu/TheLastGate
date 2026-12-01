@@ -10327,7 +10327,7 @@ void do_attack(int cn, int co, int surround)
 		do_notify_char(co, NT_GOTMISS, cn, 0, 0, 0);
 		do_notify_char(cn, NT_DIDMISS, co, 0, 0, 0);
 				
-		if ((T_LYCA_SK(cn, 10)+TC_SK(cn, 106)+do_get_iflag(cn, SF_EN_MORETHOR))>0 && ch[co].gethit_dam>0)    // (Lyca) Sloth
+		if ((T_LYCA_SK(co, 10)+TC_SK(co, 106)+do_get_iflag(co, SF_EN_MORETHOR))>0 && ch[co].gethit_dam>0)    // (Lyca) Sloth
 			do_hurt(co, cn, ch[co].gethit_dam, 13);
 	}
 	
