@@ -12401,7 +12401,7 @@ void really_update_char(int cn)
 		so that precision can have a more consistant effect.
 	*/
 	
-	critical_c += attrib_ex[AT_BRV] * 5/(5+hardmode);
+	critical_c += attrib_ex[AT_BRV]*2 * 5/(5+hardmode);
 	
 	if (B_SK(cn, SK_PRECISION))
 	{
