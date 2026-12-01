@@ -12403,20 +12403,18 @@ void really_update_char(int cn)
 	
 	critical_c += attrib_ex[AT_BRV] * 5/(5+hardmode);
 	
-	if (!IS_PLAYER(cn) && (ch[cn].flags & CF_EXTRACRIT)) critical_b += 4;
-	
-	critical_b *= 100;
-	
 	if (B_SK(cn, SK_PRECISION))
 	{
 		n = T_SKAL_SK(cn, 7)*2 + TC_SK(cn, 31);    // (Skal) Nocturne
 		n = more(skill[SK_PRECISION]*2, M_AT(cn, AT_AGL)*n, 20);
 		
-		critical_c += critical_b * n / PREC_CAP;
+		critical_c += n;
 	}
 	
-	critical_b += critical_b * (critical_c + ava_crit)/100;
+	if (!IS_PLAYER(cn) && (ch[cn].flags & CF_EXTRACRIT)) critical_b += 4;
 	
+	critical_b *= 100;
+	critical_b += critical_b * (critical_c + ava_crit)/100;
 	critical_b = more(critical_b, do_get_ieffect(cn, VF_EN_MORECRIT), 1);
 	
 	if (do_get_iflag(cn, SF_WHEEL)) critical_b = critical_b * 3/4;  // [Taro] Wheel of Fortune
