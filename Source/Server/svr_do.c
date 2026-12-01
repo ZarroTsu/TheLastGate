@@ -9725,7 +9725,7 @@ int do_hurt(int cn, int co, int dam, int type)
 		dam = max(0, dam - RANDOM(dam/4) - RANDOM(dam/4) - RANDOM(dam/4));
 		
 		if (type==13) // Parried Thorns
-			dam = dam * (T_LYCA_SK(cn, 10)*20+TC_SK(cn, 106)*10) / 100;  // (Lyca) Sloth
+			dam = dam * (T_LYCA_SK(cn, 10)*30+TC_SK(cn, 106)*15+do_get_iflag(cn, SF_EN_MORETHOR)*20) / 100;  // (Lyca) Sloth
 		
 		//if (IS_PLAYER(co) || ch[co].temp == CT_PANDIUM || ch[co].temp == CT_SHADOW) // Reduced
 		//	dam = less(dam, 50, 1);
@@ -10327,7 +10327,7 @@ void do_attack(int cn, int co, int surround)
 		do_notify_char(co, NT_GOTMISS, cn, 0, 0, 0);
 		do_notify_char(cn, NT_DIDMISS, co, 0, 0, 0);
 				
-		if ((T_LYCA_SK(cn, 10)+TC_SK(cn, 106))>0 && ch[co].gethit_dam>0)    // (Lyca) Sloth
+		if ((T_LYCA_SK(cn, 10)+TC_SK(cn, 106)+do_get_iflag(cn, SF_EN_MORETHOR))>0 && ch[co].gethit_dam>0)    // (Lyca) Sloth
 			do_hurt(co, cn, ch[co].gethit_dam, 13);
 	}
 	
@@ -11174,10 +11174,10 @@ void really_update_char(int cn)
 		if (HAS_ENCH(in,  88)) do_set_iflag(cn, SF_EN_LESSWATER);
 		
 		if (HAS_ENCH(in,  10)) do_add_ieffect(cn, VF_EN_LESSRESR,   20*(1+IS_TWOHAND(in)));
-		if (HAS_ENCH(in,  23)) do_add_ieffect(cn, VF_EN_TAKEASEN,   15*(1+IS_TWOHAND(in)));
+		if (HAS_ENCH(in,  23)) do_add_ieffect(cn, VF_EN_TAKEASEN,   20*(1+IS_TWOHAND(in)));
 		if (HAS_ENCH(in,  26)) do_add_ieffect(cn, VF_EN_MOREEN,     10*(1+IS_TWOHAND(in)));
 		if (HAS_ENCH(in,  31)) do_add_ieffect(cn, VF_EN_MORECAST,   20*(1+IS_TWOHAND(in)));
-		if (HAS_ENCH(in,  33)) do_add_ieffect(cn, VF_EN_TAKEASMA,   15*(1+IS_TWOHAND(in)));
+		if (HAS_ENCH(in,  33)) do_add_ieffect(cn, VF_EN_TAKEASMA,   20*(1+IS_TWOHAND(in)));
 		if (HAS_ENCH(in,  52)) do_add_ieffect(cn, VF_EN_MOREMP,     10*(1+IS_TWOHAND(in)));
 		if (HAS_ENCH(in,  56)) do_add_ieffect(cn, VF_EN_STAGGER,    10*(1+IS_TWOHAND(in)));
 		if (HAS_ENCH(in,  59)) do_add_ieffect(cn, VF_EN_MOREASPD,   20*(1+IS_TWOHAND(in)));
@@ -12661,11 +12661,6 @@ void really_update_char(int cn)
 		n +=     TC_SK(cn,107)*10;
 		
 		gethit = more(gethit, n, 1);
-	}
-	
-	// "More" and "Less" Thorns
-	{
-		if (do_get_iflag(cn, SF_EN_MORETHOR)) gethit = more(gethit, 50, 1);  // [Ench] 50% more Thorns
 	}
 	
 	ch[cn].gethit_dam = clamp(gethit, 0, 255);

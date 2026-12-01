@@ -860,6 +860,7 @@ int get_aoe_radius(int cn, int intemp, int prox_power)
 		case SK_BLAST:    if (CAN_ARHR_PROX(cn))                   n = 400; break;
 		case SK_WEAKEN:   if (T_LYCA_SK(cn, 4))                    n = 200; break;  // (Lyca) Sickness
 		//
+		case SK_PULSE:      n = 400; break;
 		case SK_HASTE:      n = 400; break; // Aura only
 		case SK_IMMOLATE2:  n = 200; break;
 		//
@@ -1024,15 +1025,15 @@ int aoe_target(int cn, int co, int co_orig, int intemp, int power, int *avgdmg, 
 		
 		if (intemp==SK_BLAST || intemp==SK_MJOLNIR)
 		{
-			tmp = spell_blast(cn, co, power, 0, 1);
+			tmp = spell_blast(cn, co, power, 0, ((sqr(r)/10000)>1)?1:0);
 			if (intemp==SK_MJOLNIR)
 				spell_shock(cn, co, power);
 		}
 		if (intemp==SK_SLAM)
-			tmp = spell_slam(cn, co, power, 1);
+			tmp = spell_slam(cn, co, power, ((sqr(r)/10000)>1)?1:0);
 		
 		if (intemp==SK_OBLITERATE)
-			tmp = spell_obliterate(cn, co, power, 1);
+			tmp = spell_obliterate(cn, co, power, ((sqr(r)/10000)>1)?1:0);
 		
 		*avgdmg += max(0, tmp-1);
 		
@@ -1138,6 +1139,8 @@ int aoe_driver(int cn, int cz, int co_orig, int intemp, int power, int prox_powe
 			if (sqr(xc - x) + sqr(yc - y) > (sqr(r)/10000)) continue;
 			if ((co = map[x + y * MAPX].ch) && cn!=co && co_orig!=co)
 			{
+				if ((ch[co].flags & CF_BODY))
+					continue;
 				if (!do_surround_check(cn, co, 0))
 					continue;
 				if (IS_MY_MASTER(co, cn) || IS_MY_RELATIVE(cn, co))
@@ -1174,6 +1177,8 @@ int aoe_driver(int cn, int cz, int co_orig, int intemp, int power, int prox_powe
 		if (sqr(xc - x) + sqr(yc - y) > (sqr(r)/10000)) continue;
 		if ((co = map[x + y * MAPX].ch) && cn!=co && co_orig!=co)
 		{
+			if ((ch[co].flags & CF_BODY))
+				continue;
 			if (IS_SPELLEX(intemp) && IS_NOMAGIC(co))
 				continue;
 			if (sc = do_surround_check(cn, co, 1))

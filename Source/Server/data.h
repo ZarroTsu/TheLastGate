@@ -571,8 +571,8 @@ enum _ch_ieffects {
 	VF_EN_MOREASPD,   // Enchant # 59 (+20)
 	VF_EN_MORESPB,    // Enchant # 87 (+10)
 	VF_EN_MORERECO,   // Enchant # 90 (+20)
-	VF_EN_TAKEASEN,   // Enchant # 23 (+15)
-	VF_EN_TAKEASMA,   // Enchant # 33 (+15)
+	VF_EN_TAKEASEN,   // Enchant # 23 (+20)
+	VF_EN_TAKEASMA,   // Enchant # 33 (+20)
 	
 	VF_MAX            // 51 / 64
 };

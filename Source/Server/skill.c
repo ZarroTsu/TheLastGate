@@ -485,7 +485,7 @@ struct sk_tree sk_tree[10][12]={
 		{ "Wrath",                         "1%% increased effect of bonus from Pact for ",
 		  6705,                            "every 50 uncapped Maximum Hitpoints." },
 		//"         '         '         ", "         '         '         '         '      "
-		{ "Sloth",                         "20%% of Thorns is triggered upon parrying.",
+		{ "Sloth",                         "30%% of Thorns is triggered upon parrying.",
 		  6618,                            "" },
 		{ "Envy",                          "20%% increased total Thorns score.",
 		  6617,                            "" },
@@ -770,7 +770,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	{ "False Wrath",                   "(+1%%) increased effect of bonus from Pact ",
 	  6705,                            "for every 100 uncapped Maximum Hitpoints." },
 	//"         '         '         ", "         '         '         '         '      "
-	{ "False Sloth",                   "(+10%%) of Thorns is triggered upon parrying.",
+	{ "False Sloth",                   "(+15%%) of Thorns is triggered upon parrying.",
 	  6618,                            "" },
 	{ "False Envy",                    "(+10%%) increased total Thorns score.",
 	  6617,                            "" },
