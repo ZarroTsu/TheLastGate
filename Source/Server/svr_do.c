@@ -12401,7 +12401,7 @@ void really_update_char(int cn)
 		so that precision can have a more consistant effect.
 	*/
 	
-	critical_c += attrib_ex[AT_BRV]*2 * 5/(5+hardmode);
+	critical_c += attrib_ex[AT_BRV] * 5/(5+hardmode);
 	
 	if (!IS_PLAYER(cn) && (ch[cn].flags & CF_EXTRACRIT)) critical_b += 4;
 	
@@ -12412,7 +12412,7 @@ void really_update_char(int cn)
 		n = T_SKAL_SK(cn, 7)*2 + TC_SK(cn, 31);    // (Skal) Nocturne
 		n = more(skill[SK_PRECISION]*2, M_AT(cn, AT_AGL)*n, 20);
 		
-		critical_c += critical_b * n / 200;
+		critical_c += critical_b * n / PREC_CAP;
 	}
 	
 	critical_b += critical_b * (critical_c + ava_crit)/100;
