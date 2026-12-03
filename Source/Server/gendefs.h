@@ -514,7 +514,7 @@ extern char *at_short[];
 #define DESC_TW_CLOAK		"When equipped, 20%% of damage taken from hits is dealt to Endurance before Hitpoints, and 20%% of damage taken from damage over time is dealt to Mana before Hitpoints.\n"
 #define DESC_TW_DREAD		"When equipped, your ghost companion is replaced with a spellcaster companion.\n"
 #define DESC_TW_DOUSER		"When equipped, your hits inflict a self-scaling Fatigue, causing enemies to deal less damage.\n"
-#define DESC_TW_MARCH		"When equipped, Stun is turned into a speed reduction of 1.50, and all other speed reductions are reduced by one third.\n"
+#define DESC_TW_MARCH		"When equipped, Stun is turned into a speed reduction of 1.50, and all other speed reductions are reduced by half.\n"
 #define DESC_TW_BBELT		"When equipped, being unarmed now grants 50%% of your Hand to Hand skill as WV and 3%% crit chance per empty hand. Grants half of shield parry bonus if your off-hand is empty.\n"
 #define DESC_TW_OUTSIDE		"When equipped, enemies no longer gain a bonus to hitting you while you are stunned or not fighting back.\n"
 #define DESC_TW_HEAVENS		"Uses your highest weapon skill for hit and parry scores. When equipped, your highest attribute score is increased by 20%%.\n"
