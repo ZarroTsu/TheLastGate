@@ -4405,7 +4405,7 @@ int use_special_spell(int cn, int in)
 				return 0;
 			}
 			// Zephyr power equal to Staff skill
-			power = M_SK(cn, SK_SHIELD);
+			power = M_SK(cn, SK_STAFF);
 			if (spellcost(cn, SP_COST_ZEPHYR, SK_ZEPHYR, 1)) return 0;
 			item_damage_worn(cn, WN_RHAND, 500);
 			if ((n = do_get_ieffect(cn, VF_MA_HEAL)) && power) spell_pomesol(cn, cn, power*n, 1);
