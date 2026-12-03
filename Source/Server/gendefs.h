@@ -511,7 +511,7 @@ extern char *at_short[];
 
 #define FN_TOWER		7
 #define DESC_TW_CROWN		"When equipped, 25%% of skill costs are nullified, 25%% of mana costs from spells are taken from endurance, and 25%% of endurance costs from skills are taken from mana. You no longer lose focus.\n"
-#define DESC_TW_CLOAK		"When equipped, 15%% of damage taken from hits is dealt to Endurance before Hitpoints, and 15%% of damage taken from damage over time is dealt to Mana before Hitpoints.\n"
+#define DESC_TW_CLOAK		"When equipped, 20%% of damage taken from hits is dealt to Endurance before Hitpoints, and 20%% of damage taken from damage over time is dealt to Mana before Hitpoints.\n"
 #define DESC_TW_DREAD		"When equipped, your ghost companion is replaced with a spellcaster companion.\n"
 #define DESC_TW_DOUSER		"When equipped, your hits inflict a self-scaling Fatigue, causing enemies to deal less damage.\n"
 #define DESC_TW_MARCH		"When equipped, Stun is turned into a speed reduction of 1.50, and all other speed reductions are reduced by one third.\n"
