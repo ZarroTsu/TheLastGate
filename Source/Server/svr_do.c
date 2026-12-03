@@ -9471,13 +9471,13 @@ int alter_damage(int co, int dam, int *en_dam, int *mp_dam, int isdot)
 	
 	if (T_WARR_SK(co, 12))                           *en_dam +=   30;    // (Warr) Tenacity
 	if ((n=TC_SK(co, 48)))                           *en_dam += n*15;
-	if (do_get_iflag(co, SF_TW_CLOAK) && !isdot)     *en_dam +=   20;    // [Gear] Cloak of Shadows
+	if (do_get_iflag(co, SF_TW_CLOAK) && !isdot)     *en_dam +=   15;    // [Gear] Cloak of Shadows
 	*en_dam +=                    do_get_ieffect(co, VF_EN_TAKEASEN);    // [Ench] damage taken as endurance
 	
 	if (T_ARHR_SK(co, 12))                           *mp_dam +=   30;    // (ArHr) Resourcefulness
 	if ((n=TC_SK(co, 84)))                           *mp_dam += n*15;
 	if (do_get_iflag(co, SF_PREIST))                 *mp_dam +=   30;    // [Taro] Priestess
-	if (do_get_iflag(co, SF_TW_CLOAK) && isdot)      *mp_dam +=   20;    // [Gear] Cloak of Shadows
+	if (do_get_iflag(co, SF_TW_CLOAK) && isdot)      *mp_dam +=   15;    // [Gear] Cloak of Shadows
 	*mp_dam +=                    do_get_ieffect(co, VF_EN_TAKEASMA);    // [Ench] damage taken as mana
 	
 	if ((n = *en_dam + *mp_dam))
