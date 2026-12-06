@@ -574,7 +574,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	{ "False Overlord",                "(+1%%) increased effect of Warcry for every 20 ",
 	  6619,                            "total Strength." },
 	//"         '         '         ", "         '         '         '         '      "
-	{ "Full Cover",                    "(+20%%) incresed effect of stats granted by ",
+	{ "Full Cover",                    "(+15%%) incresed effect of stats granted by ",
 	  6621,                            "Shields." },
 	{ "False Unbreakable",             "(+5%%) increased total Armor Value.",
 	  6611,                            "" },
@@ -620,7 +620,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	  6648,                            "20 uncapped Attack Speed." },
 	{ "False Swiftness",               "(+10%%) incressed total Attack Speed.",
 	  6641,                            "" },
-	{ "Axeman",                        "(+20%%) increased effect of stats granted by ",
+	{ "Axeman",                        "(+15%%) increased effect of stats granted by ",
 	  6630,                            "Axes." },
 	//"         '         '         ", "         '         '         '         '      "
 	{ "False Slayer",                  "(+1%%) increased power of Leap for every 20 ",
@@ -630,7 +630,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	{ "False Antagonizer",             "(+1%%) increased power of Blind for every 20 ",
 	  6643,                            "total Agility." },
 	//"         '         '         ", "         '         '         '         '      "
-	{ "Severance",                     "(+20%%) increased effect of stats granted by ",
+	{ "Severance",                     "(+15%%) increased effect of stats granted by ",
 	  6685,                            "Dual Swords." },
 	{ "False Perseverance",            "(+10%%) increased Maximum Endurance. (+1%%) ",
 	  6635,                            "of damage dealt is leeched as Endurance." },
@@ -648,7 +648,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	  6623,                            "total Spell Aptitude." },
 	{ "False Zealotry",                "(+5%%) increased total Spell Aptitude.",
 	  6647,                            "" },
-	{ "Assassin",                      "(+20%%) increased effect of stats granted by ",
+	{ "Assassin",                      "(+15%%) increased effect of stats granted by ",
 	  6630,                            "Daggers." },
 	//"         '         '         ", "         '         '         '         '      "
 	{ "False Toxins",                  "(+1%%) increased power of Poison for every 20 ",
@@ -704,7 +704,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	  6682,                            "into Maximum Hitpoints." },
 	{ "False Serenity",                "(+5%%) increased total Cooldown Rate.",
 	  6677,                            "" },
-	{ "Warlock",                       "(+20%%) increased effect of stats granted by ",
+	{ "Warlock",                       "(+15%%) increased effect of stats granted by ",
 	  6630,                            "Staffs." },
 	//"         '         '         ", "         '         '         '         '      "
 	{ "False Psychosis",               "(+1%%) increased power of Pulse for every 20 ",
@@ -742,7 +742,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	{ "False Alacrity",                "(+1%%) increased power of Zephyr for every 20 ",
 	  6640,                            "total Braveness." },
 	//"         '         '         ", "         '         '         '         '      "
-	{ "Swordsman",                     "(+20%%) increased effect of stats granted by ",
+	{ "Swordsman",                     "(+15%%) increased effect of stats granted by ",
 	  6630,                            "Swords." },
 	{ "False Wizardry",                "(10%%) increased total Spellpower Bonus.",
 	  6707,                            "" },

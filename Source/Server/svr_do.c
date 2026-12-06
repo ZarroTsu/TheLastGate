@@ -10750,14 +10750,14 @@ int do_add_stat(int cn, int in, int v, int m)
 		v = v*2;
 	
 	if ((n = TC_SK(cn, 18)) && in && IS_WPGAXE(in))    v = more(v, n*10, 1); // (Corr) Goliath
-	if ((n = TC_SK(cn, 22)) && in && IS_WPSHIELD(in))  v = more(v, n*20, 1); // (Corr) Full Cover
+	if ((n = TC_SK(cn, 22)) && in && IS_WPSHIELD(in))  v = more(v, n*15, 1); // (Corr) Full Cover
 	if ((n = TC_SK(cn, 30)) && in && IS_WPTWOHAND(in)) v = more(v, n*10, 1); // (Corr) Monkey Grip
-	if ((n = TC_SK(cn, 42)) && in && IS_WPAXE(in))     v = more(v, n*20, 1); // (Corr) Axeman
-	if ((n = TC_SK(cn, 46)) && in && IS_WPDUALSW(in))  v = more(v, n*20, 1); // (Corr) Severance
-	if ((n = TC_SK(cn, 54)) && in && IS_WPDAGGER(in))  v = more(v, n*20, 1); // (Corr) Assassin
+	if ((n = TC_SK(cn, 42)) && in && IS_WPAXE(in))     v = more(v, n*15, 1); // (Corr) Axeman
+	if ((n = TC_SK(cn, 46)) && in && IS_WPDUALSW(in))  v = more(v, n*15, 1); // (Corr) Severance
+	if ((n = TC_SK(cn, 54)) && in && IS_WPDAGGER(in))  v = more(v, n*15, 1); // (Corr) Assassin
 	if ((n = TC_SK(cn, 64)) && in && IS_WPSPEAR(in))   v = more(v, n*10, 1); // (Corr) Harpooner
-	if ((n = TC_SK(cn, 78)) && in && IS_WPSTAFF(in))   v = more(v, n*20, 1); // (Corr) Warlock
-	if ((n = TC_SK(cn, 94)) && in && IS_WPSWORD(in))   v = more(v, n*20, 1); // (Corr) Swordsman
+	if ((n = TC_SK(cn, 78)) && in && IS_WPSTAFF(in))   v = more(v, n*15, 1); // (Corr) Warlock
+	if ((n = TC_SK(cn, 94)) && in && IS_WPSWORD(in))   v = more(v, n*15, 1); // (Corr) Swordsman
 	if ((n = TC_SK(cn,108)) && in && IS_WPCLAW(in))    v = more(v, n*10, 1); // (Corr) Wild Child
 	
 	return v;
