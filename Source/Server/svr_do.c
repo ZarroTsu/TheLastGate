@@ -10749,16 +10749,16 @@ int do_add_stat(int cn, int in, int v, int m)
 	if (in && it[in].temp == IT_AM_ANTIQUE && IS_SOULSTONED(in)) // Antique Amulet
 		v = v*2;
 	
-	if ((n = TC_SK(cn, 18)) && in && IS_WPGAXE(in))    v = more(v, n*15, 1); // (Corr) Goliath
-	if ((n = TC_SK(cn, 22)) && in && IS_WPSHIELD(in))  v = more(v, n*15, 1); // (Corr) Full Cover
-	if ((n = TC_SK(cn, 30)) && in && IS_WPTWOHAND(in)) v = more(v, n*15, 1); // (Corr) Monkey Grip
-	if ((n = TC_SK(cn, 42)) && in && IS_WPAXE(in))     v = more(v, n*15, 1); // (Corr) Axeman
-	if ((n = TC_SK(cn, 46)) && in && IS_WPDUALSW(in))  v = more(v, n*15, 1); // (Corr) Severance
-	if ((n = TC_SK(cn, 54)) && in && IS_WPDAGGER(in))  v = more(v, n*15, 1); // (Corr) Assassin
-	if ((n = TC_SK(cn, 64)) && in && IS_WPSPEAR(in))   v = more(v, n*15, 1); // (Corr) Harpooner
-	if ((n = TC_SK(cn, 78)) && in && IS_WPSTAFF(in))   v = more(v, n*15, 1); // (Corr) Warlock
-	if ((n = TC_SK(cn, 94)) && in && IS_WPSWORD(in))   v = more(v, n*15, 1); // (Corr) Swordsman
-	if ((n = TC_SK(cn,108)) && in && IS_WPCLAW(in))    v = more(v, n*15, 1); // (Corr) Wild Child
+	if ((n = TC_SK(cn, 18)) && in && IS_WPGAXE(in))    v = more(v, n*10, 1); // (Corr) Goliath
+	if ((n = TC_SK(cn, 22)) && in && IS_WPSHIELD(in))  v = more(v, n*20, 1); // (Corr) Full Cover
+	if ((n = TC_SK(cn, 30)) && in && IS_WPTWOHAND(in)) v = more(v, n*10, 1); // (Corr) Monkey Grip
+	if ((n = TC_SK(cn, 42)) && in && IS_WPAXE(in))     v = more(v, n*20, 1); // (Corr) Axeman
+	if ((n = TC_SK(cn, 46)) && in && IS_WPDUALSW(in))  v = more(v, n*20, 1); // (Corr) Severance
+	if ((n = TC_SK(cn, 54)) && in && IS_WPDAGGER(in))  v = more(v, n*20, 1); // (Corr) Assassin
+	if ((n = TC_SK(cn, 64)) && in && IS_WPSPEAR(in))   v = more(v, n*10, 1); // (Corr) Harpooner
+	if ((n = TC_SK(cn, 78)) && in && IS_WPSTAFF(in))   v = more(v, n*20, 1); // (Corr) Warlock
+	if ((n = TC_SK(cn, 94)) && in && IS_WPSWORD(in))   v = more(v, n*20, 1); // (Corr) Swordsman
+	if ((n = TC_SK(cn,108)) && in && IS_WPCLAW(in))    v = more(v, n*10, 1); // (Corr) Wild Child
 	
 	return v;
 }
@@ -12462,8 +12462,8 @@ void really_update_char(int cn)
 	
 	if ((n = do_get_ieffect(cn, VF_QUICKSILV)))
 	{
-		hit_rate   += (base_spd + spd_move)*n/30;
-		parry_rate += (base_spd + spd_move)*n/30;
+		hit_rate   += (base_spd + spd_move)*n/20;
+		parry_rate += (base_spd + spd_move)*n/20;
 	}
 	
 	// Tarot - Lovers.R : Swaps hit/parry
@@ -13116,7 +13116,7 @@ void do_apply_aura(int cn, int intemp, int co, int in, int flag)
 			if (ch[co].flags & CF_NOMAGIC) return;
 			
 			power = more(M_SK(cn, SK_SLOW), M_AT(cn, AT_WIL) * TC_SK(cn,109) +    // (Corr) Shackle
-				M_SK(cn,SK_STEALTH)*(do_get_iflag(cn,SF_ARGHKNIFE)?20:0)/15, 20); // [Gear] Improved Argha's Knife
+				M_SK(cn,SK_STEALTH)*(do_get_iflag(cn,SF_ARGHKNIFE)?20:0)/10, 20); // [Gear] Improved Argha's Knife
 			
 			power = spell_multiplier(power, cn);
 			power = more(power, n, 1);

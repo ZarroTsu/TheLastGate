@@ -614,14 +614,14 @@ extern char *at_short[];
 #define FN_WO			9
 
 #define DESC_STONEDAGG		"When equipped, this weapon can be used to cast 'Sacrifice', converting 25%% of your current Hitpoints into Mana.\n"
-#define DESC_ARGHAKNIFE		"When equipped, grants 1%% increased power of your Slow spell for every 15 total Stealth."
+#define DESC_ARGHAKNIFE		"When equipped, grants 1%% increased power of your Slow spell for every 10 total Stealth."
 #define DESC_LIFESPRIG		"When equipped, mana spent is restored as life for 5 seconds. This effect is overwritten by stronger sources.\n"
 #define DESC_SPIDERFANG		"When equipped, this weapon can be used to cast Venom, with power equal to your Poison spell.\n"
 #define DESC_MAGEMASH		"When equipped, this weapon can be used to cast Dispel. Dispel cast in this way does not affect you or your allies, and instead removes enemy buffs.\n"
 #define DESC_BLOODLET		"When equipped, your hits inflict a self-scaling Bleed, dealing damage over time.\n"
 #define DESC_BLOODLET2		"When equipped, your hits inflict a self-scaling Bleed, dealing damage over time. You deal 10%% more damage with hits against bleeding enemies.\n"
 #define DESC_GEMCUTTER		"When equipped, stats granted by your ring slots are improved by 25%%.\n"
-#define DESC_QUICKSILV		"When equipped, grants 1 additional Hit and Parry score for every 30 uncapped Movement Speed.\n"
+#define DESC_QUICKSILV		"When equipped, grants 1 additional Hit and Parry score for every 20 uncapped Movement Speed.\n"
 #define DESC_HALADIE		"When equipped, your active spell skills gain an additional 10%% Willpower bonus.\n"
 
 #define DESC_JANESOBLIT		"When equipped, this weapon can be used to cast 'Obliterate', consuming 1/3 of your uncapped mana for power. Obliterate has a base radius of 4, centered at your target's location.\n"

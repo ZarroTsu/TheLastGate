@@ -564,7 +564,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	  6612,                            "attacking you." },
 	{ "False Vanquisher",              "(+5%%) increased total Top Damage.",
 	  6701,                            "" },
-	{ "Goliath",                       "(+15%%) increased effect of stats granted by ",
+	{ "Goliath",                       "(+10%%) increased effect of stats granted by ",
 	  6630,                            "Greataxes." },
 	//"         '         '         ", "         '         '         '         '      "
 	{ "False Barbarism",               "Your active melee skills gain an additional ",
@@ -574,7 +574,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	{ "False Overlord",                "(+1%%) increased effect of Warcry for every 20 ",
 	  6619,                            "total Strength." },
 	//"         '         '         ", "         '         '         '         '      "
-	{ "Full Cover",                    "(+15%%) incresed effect of stats granted by ",
+	{ "Full Cover",                    "(+20%%) incresed effect of stats granted by ",
 	  6621,                            "Shields." },
 	{ "False Unbreakable",             "(+5%%) increased total Armor Value.",
 	  6611,                            "" },
@@ -592,7 +592,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	  6634,                            "critical strikes." },
 	{ "False Brutality",               "(+10%%) to Critical Hit Multiplier.",
 	  6631,                            "" },
-	{ "Monkey Grip",                   "(+15%%) increased effect of stats granted by ",
+	{ "Monkey Grip",                   "(+10%%) increased effect of stats granted by ",
 	  6630,                            "Twohanders." },
 	//"         '         '         ", "         '         '         '         '      "
 	{ "False Nocturne",                "(+1%%) increased effect of Precision for every ",
@@ -620,7 +620,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	  6648,                            "20 uncapped Attack Speed." },
 	{ "False Swiftness",               "(+10%%) incressed total Attack Speed.",
 	  6641,                            "" },
-	{ "Axeman",                        "(+15%%) increased effect of stats granted by ",
+	{ "Axeman",                        "(+20%%) increased effect of stats granted by ",
 	  6630,                            "Axes." },
 	//"         '         '         ", "         '         '         '         '      "
 	{ "False Slayer",                  "(+1%%) increased power of Leap for every 20 ",
@@ -630,7 +630,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	{ "False Antagonizer",             "(+1%%) increased power of Blind for every 20 ",
 	  6643,                            "total Agility." },
 	//"         '         '         ", "         '         '         '         '      "
-	{ "Severance",                     "(+15%%) increased effect of stats granted by ",
+	{ "Severance",                     "(+20%%) increased effect of stats granted by ",
 	  6685,                            "Dual Swords." },
 	{ "False Perseverance",            "(+10%%) increased Maximum Endurance. (+1%%) ",
 	  6635,                            "of damage dealt is leeched as Endurance." },
@@ -648,7 +648,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	  6623,                            "total Spell Aptitude." },
 	{ "False Zealotry",                "(+5%%) increased total Spell Aptitude.",
 	  6647,                            "" },
-	{ "Assassin",                      "(+15%%) increased effect of stats granted by ",
+	{ "Assassin",                      "(+20%%) increased effect of stats granted by ",
 	  6630,                            "Daggers." },
 	//"         '         '         ", "         '         '         '         '      "
 	{ "False Toxins",                  "(+1%%) increased power of Poison for every 20 ",
@@ -672,7 +672,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	{ "False Barrier",                 "(+2) to Resistance.",
 	  6667,                            "" },
 	//"         '         '         ", "         '         '         '         '      "
-	{ "Harpooner",                     "(+15%%) increased effect of stats granted by ",
+	{ "Harpooner",                     "(+10%%) increased effect of stats granted by ",
 	  6630,                            "Spears." },
 	{ "False Spellslinger",            "(+10%%) increased total Cast Speed.",
 	  6665,                            "" },
@@ -704,7 +704,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	  6682,                            "into Maximum Hitpoints." },
 	{ "False Serenity",                "(+5%%) increased total Cooldown Rate.",
 	  6677,                            "" },
-	{ "Warlock",                       "(+15%%) increased effect of stats granted by ",
+	{ "Warlock",                       "(+20%%) increased effect of stats granted by ",
 	  6630,                            "Staffs." },
 	//"         '         '         ", "         '         '         '         '      "
 	{ "False Psychosis",               "(+1%%) increased power of Pulse for every 20 ",
@@ -742,7 +742,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	{ "False Alacrity",                "(+1%%) increased power of Zephyr for every 20 ",
 	  6640,                            "total Braveness." },
 	//"         '         '         ", "         '         '         '         '      "
-	{ "Swordsman",                     "(+15%%) increased effect of stats granted by ",
+	{ "Swordsman",                     "(+20%%) increased effect of stats granted by ",
 	  6630,                            "Swords." },
 	{ "False Wizardry",                "(10%%) increased total Spellpower Bonus.",
 	  6707,                            "" },
@@ -774,7 +774,7 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	  6618,                            "" },
 	{ "False Envy",                    "(+10%%) increased total Thorns score.",
 	  6617,                            "" },
-	{ "Wild Child",                    "(+15%%) increased effect of stats granted by ",
+	{ "Wild Child",                    "(+10%%) increased effect of stats granted by ",
 	  6630,                            "Claws." },
 	//"         '         '         ", "         '         '         '         '      " ////////
 	{ "Shackle",                       "(+1%%) increased power of Slow for every 20 ",
