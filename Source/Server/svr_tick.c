@@ -1963,6 +1963,7 @@ int get_meta_stat_value(int cn, int n)
 			if (do_get_iflag(cn, SF_SIGN_SLAY)) value++;
 			if (do_get_iflag(cn, SF_JADELEAP))  value++;
 			if (T_WARR_SK(cn,  6))              value++;  // (Warr) Flash Step
+			if (do_get_iflag(cn, SF_JUSTIC_R))  value = 0;
 			break;
 		case 29: // Leap Cooldown					Decimal, 0.00 Seconds
 			value = 5 * cdlen;

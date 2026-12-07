@@ -6296,7 +6296,12 @@ int spell_leap(int cn, int co, int cc, int power, int critical, int randomtarg, 
 			bu[tmp].data[3]++;
 		}
 		if (!(ch[co].flags & CF_SYS_OFF))
-			do_char_log(co, 1, "%s sliced you for %d HP.\n", ch[cn].name, dam);
+		{
+			if (randomtarg)
+				do_char_log(co, 1, "%s sliced you for %d HP.\n", ch[cn].name, dam);
+			else
+				do_char_log(co, 1, "%s smashed you for %d HP.\n", ch[cn].name, dam);
+		}
 		ADD_FX_EMAGIC(ch[co].x, ch[co].y);
 	}
 	do_area_sound(co, 0, ch[co].x, ch[co].y, ch[cn].sound + 24);
