@@ -352,8 +352,8 @@
 #define DAM_MULT_CLEAVE		 500
 #define DAM_MULT_PULSE		 100
 #define DAM_MULT_ZEPHYR		  50
-#define DAM_MULT_LEAP		 450
-#define DAM_MULT_RLEAP		 150
+#define DAM_MULT_LEAP		 375
+#define DAM_MULT_RLEAP		 125
 
 // -------- Buff Duration values -------- //
 #define SP_DUR_MAPMOD		( TICKS * 60 * 60 * 2             )
