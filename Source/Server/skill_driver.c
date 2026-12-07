@@ -469,9 +469,9 @@ int on_hit_debuff(int cn, int co, int v, int origtmp)
 			break;
 		case SK_BLEED:
 			dur = SP_DUR_BLEED;
-			if (do_get_iflag(cn, SF_EN_MOREBLEEPOIS)) power = more(power, 10, 1);                 // [Ench] More Bleed
-			if (T_LYCA_SK(cn, 12))                    power = more(power, ch[cn].gethit_dam, 1);  // (Lyca) Serration
-			if (do_get_iflag(cn, SF_BLEEDHP))         power = more(power, ch[cn].hp[4]/25, 1);    // [Ench] Improved Crimson Ripper
+			if (do_get_iflag(cn, SF_EN_MOREBLEEPOIS)) power = more(power, 10, 1);                   // [Ench] More Bleed
+			if (T_LYCA_SK(cn, 12))                    power = more(power, ch[cn].gethit_dam*2, 1);  // (Lyca) Serration
+			if (do_get_iflag(cn, SF_BLEEDHP))         power = more(power, ch[cn].hp[4]/25, 1);      // [Ench] Improved Crimson Ripper
 			power = skill_multiplier(power, cn);
 			power = common_mult(cn, co, power);
 			break;
@@ -5614,9 +5614,9 @@ int spell_bleed(int cn, int co, int power)
 	
 	if (GET_SFAIL(cn, co)) return 0;
 	
-	if (do_get_iflag(cn, SF_EN_MOREBLEEPOIS)) power = more(power, 10, 1);                 // [Ench] More Bleed
-	if (T_LYCA_SK(cn, 12))                    power = more(power, ch[cn].gethit_dam, 1);  // (Lyca) Serration
-	if (do_get_iflag(cn, SF_BLEEDHP))         power = more(power, ch[cn].hp[4]/25, 1);    // [Ench] Improved Crimson Ripper
+	if (do_get_iflag(cn, SF_EN_MOREBLEEPOIS)) power = more(power, 10, 1);                   // [Ench] More Bleed
+	if (T_LYCA_SK(cn, 12))                    power = more(power, ch[cn].gethit_dam*2, 1);  // (Lyca) Serration
+	if (do_get_iflag(cn, SF_BLEEDHP))         power = more(power, ch[cn].hp[4]/25, 1);      // [Ench] Improved Crimson Ripper
 	
 	power = common_mult(cn, co, power);
 	
@@ -5670,7 +5670,7 @@ int spell_reap(int co, int hitpower) // Consume enemy debuffs to add the debuff 
 }
 int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 {
-	int hitpower, blpow, aggravate=0, tmp, in, n, zephyr=0, crit_dam=0;
+	int hitpower, aggravate=0, tmp, in, n, zephyr=0, crit_dam=0;
 	
 	if (flag==1)
 		chlog(cn, "Used Reap on %s", ch[co].name);
@@ -5709,11 +5709,11 @@ int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 			else if (!(ch[cn].flags & CF_SYS_OFF))
 				do_char_log(cn, 1, "You cause %s to bleed profusely!\n", ch[co].reference);
 		}
-		tmp = blpow = hitpower*2;
+		tmp = hitpower*2;
 	}
 	else
 	{
-		tmp = do_hurt(cn, co, (blpow = hitpower), 5);
+		tmp = do_hurt(cn, co, hitpower, 5);
 		
 		if (flag==2)
 		{
@@ -5766,7 +5766,7 @@ int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 		if (aggravate)
 			spell_aggravate(cn, co, hitpower, 0);
 		else if (tmp)
-			spell_bleed(cn, co, blpow);
+			spell_bleed(cn, co, tmp*2);
 	}
 	
 	try_hit_debuff(cn, co, HIT_DEBUFF_LARGE);

@@ -490,7 +490,7 @@ struct sk_tree sk_tree[10][12]={
 		{ "Envy",                          "20%% increased total Thorns score.",
 		  6617,                            "" },
 		{ "Serration",                     "Bleeding inflicted by you deals increased ",
-		  6702,                            "damage equal to your Thorns score." }
+		  6702,                            "damage equal to twice your Thorns score." }
 	}, // "         '         '         ", "         '         '         '         '      "
 	{	// Contract
 		{ "Reward",                        "+1%% chance of finding Rainbow Belts and ",
