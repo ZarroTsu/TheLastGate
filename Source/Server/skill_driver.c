@@ -5661,8 +5661,7 @@ int spell_reap(int co, int hitpower) // Consume enemy debuffs to add the debuff 
 }
 int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 {
-	int hitpower, aggravate=0, tmp, in, n, zephyr=0, crit_dam=0;
-	int blpow = skill_immunity(co, skill_multiplier(M_SK(cn, SK_CLEAVE), cn)*2);
+	int hitpower, blpow, aggravate=0, tmp, in, n, zephyr=0, crit_dam=0;
 	
 	if (flag==1)
 		chlog(cn, "Used Reap on %s", ch[co].name);
@@ -5701,11 +5700,11 @@ int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 			else if (!(ch[cn].flags & CF_SYS_OFF))
 				do_char_log(cn, 1, "You cause %s to bleed profusely!\n", ch[co].reference);
 		}
-		tmp = hitpower*2;
+		blpow = hitpower*2;
 	}
 	else
 	{
-		tmp = do_hurt(cn, co, hitpower, 5);
+		tmp = do_hurt(cn, co, (blpow = hitpower), 5);
 		
 		if (flag==2)
 		{
@@ -5758,7 +5757,7 @@ int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 		if (aggravate)
 			spell_aggravate(cn, co, hitpower, 0);
 		else if (tmp)
-			spell_bleed(cn, co, co_orig?blpow*3/4:blpow);
+			spell_bleed(cn, co, blpow);
 	}
 	
 	try_hit_debuff(cn, co, HIT_DEBUFF_LARGE);
