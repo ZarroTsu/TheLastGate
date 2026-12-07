@@ -5700,7 +5700,7 @@ int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 			else if (!(ch[cn].flags & CF_SYS_OFF))
 				do_char_log(cn, 1, "You cause %s to bleed profusely!\n", ch[co].reference);
 		}
-		tmp = blpow = hitpower*3;
+		tmp = blpow = hitpower*2;
 	}
 	else
 	{
