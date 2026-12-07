@@ -117,7 +117,7 @@ struct s_splog splog[72] = {
 		" was cursed.",
 		" cast curse on you.",
 		"You curse nearby foes.",
-		"You feel a wiked power emanate from somewhere.",
+		"You feel a wicked power emanate from somewhere.",
 		" tried to include you in a mass-curse but failed."
 	},{ 
 		SK_BLESS, 		"Bless",		"bless",		"blessing",
@@ -1015,7 +1015,7 @@ int aoe_skill_notarget(int cn, int co, int co_orig, int intemp, int power)
 
 int aoe_target(int cn, int co, int co_orig, int intemp, int power, int *avgdmg, int r)
 {
-	int tmp;
+	int tmp; char buf[50]; strcpy(buf, ch[cn].reference); buf[0] = toupper(buf[0]);
 	
 	if (intemp==SK_CLEAVE || intemp==SK_BLAST || intemp==SK_MJOLNIR || intemp==SK_SLAM || intemp==SK_OBLITERATE)
 	{
@@ -1066,16 +1066,25 @@ int aoe_target(int cn, int co, int co_orig, int intemp, int power, int *avgdmg, 
 		{
 			do_area_notify(cn, co, ch[cn].x, ch[cn].y, NT_SEEMISS, cn, co, power, 0);
 		}
-		if (cn!=co && CAN_SENSE(co) && M_SK(co, SK_PERCEPT) > power + 5)
+		if (!IS_SPELL(intemp) && cn!=co && CAN_SENSE(co) && M_SK(co, SK_PERCEPT) > power + 5)
 		{
 			if (!(ch[co].flags & CF_SENSEOFF))
-				do_char_log(co, 0, "%s%s\n", ch[cn].reference, splog[intemp].senseaoe);
+			{
+				if (!IS_PLAYER(cn))
+					do_char_log(co, 1, "%s tried to cast %s on you but failed.\n", buf, splog[intemp].ref);
+				else
+					do_char_log(co, 1, "%s%s\n", ch[cn].reference, splog[intemp].senseaoe);
+			}
 			if (!IS_IGNORING_SPELLS(co))
 				do_notify_char(co, NT_GOTMISS, cn, 0, 0, 0);
 		}
 		else if (!(ch[co].flags & CF_SYS_OFF) && ((sqr(r)/10000)>1))
 		{
-			do_char_log(co, 0, "%s\n", splog[intemp].otheraoe);
+			if (!IS_PLAYER(cn) && !IS_SPELL(intemp))
+				do_char_log(co, 0, "%s tried to %s you but failed.\n", buf, splog[intemp].ref);
+			else if (!IS_PLAYER(cn)) ;
+			else
+				do_char_log(co, 0, "%s\n", splog[intemp].otheraoe);
 		}
 	}
 	return 0;

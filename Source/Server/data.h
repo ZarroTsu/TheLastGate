@@ -1403,7 +1403,7 @@ struct s_splog
 	char sense[100];	// log sense,		ie. " cast curse on you."
 	
 	char selfaoe[100];	// log self aoe,	ie. "You unleash a powerful mass-curse."
-	char otheraoe[100]; // log other aoe,   ie. "You feel a wiked power emanate from somewhere."
+	char otheraoe[100]; // log other aoe,   ie. "You feel a wicked power emanate from somewhere."
 	char senseaoe[100];	// log sense aoe,	ie. " tried to include you in a mass-curse but failed."
 };
 
