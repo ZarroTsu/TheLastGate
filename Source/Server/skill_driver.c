@@ -6301,7 +6301,7 @@ int spell_leap(int cn, int co, int cc, int power, int critical, int randomtarg, 
 		ADD_FX_EMAGIC(ch[co].x, ch[co].y);
 	}
 	do_area_sound(co, 0, ch[co].x, ch[co].y, ch[cn].sound + 24);
-	try_hit_debuff(cn, co, HIT_DEBUFF_LARGE);
+	try_hit_debuff(cn, co, randomtarg?HIT_DEBUFF_SMALL:HIT_DEBUFF_LARGE);
 	
 	return dam;
 }

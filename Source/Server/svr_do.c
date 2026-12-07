@@ -9743,8 +9743,10 @@ int do_hurt(int cn, int co, int dam, int type)
 		if (cn && (n = do_get_ieffect(cn, VF_BLEED_DMG)) && has_buff(co, SK_BLEED))
 			dam = more(dam, n, 1);
 		
-		if (type == 18) dam -= ch[co].armor/2;  // Random Leaps
-		else            dam -= ch[co].armor;
+		if (type == 8 || type == 18)  // Leaps & Random Leaps
+			dam -= ch[co].armor/2;
+		else
+			dam -= ch[co].armor;
 		
 		// Easy new method!
 		dam = dam * ch[co].dmg_reduction / 10000;
