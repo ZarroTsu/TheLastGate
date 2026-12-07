@@ -471,9 +471,8 @@ int on_hit_debuff(int cn, int co, int v, int origtmp)
 			dur = SP_DUR_BLEED;
 			if (do_get_iflag(cn, SF_EN_MOREBLEEPOIS)) power = more(power, 10, 1);                 // [Ench] More Bleed
 			if (T_LYCA_SK(cn, 12))                    power = more(power, ch[cn].gethit_dam, 1);  // (Lyca) Serration
-			if (do_get_iflag(cn, SF_BLEEDHP))         power = more(power, ch[cn].hp[4]/50, 1);    // [Ench] Improved Crimson Ripper
+			if (do_get_iflag(cn, SF_BLEEDHP))         power = more(power, ch[cn].hp[4]/25, 1);    // [Ench] Improved Crimson Ripper
 			power = skill_multiplier(power, cn);
-			power = spell_immunity(cn, co, power);
 			power = common_mult(cn, co, power);
 			break;
 		default: break;
@@ -5610,7 +5609,6 @@ int spell_bleed(int cn, int co, int power)
 	if (T_LYCA_SK(cn, 12))                    power = more(power, ch[cn].gethit_dam, 1);  // (Lyca) Serration
 	if (do_get_iflag(cn, SF_BLEEDHP))         power = more(power, ch[cn].hp[4]/25, 1);    // [Ench] Improved Crimson Ripper
 	
-	power = spell_immunity(cn, co, power);
 	power = common_mult(cn, co, power);
 	
 	if (power < 1) return 0;
@@ -5664,6 +5662,7 @@ int spell_reap(int co, int hitpower) // Consume enemy debuffs to add the debuff 
 int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 {
 	int hitpower, aggravate=0, tmp, in, n, zephyr=0, crit_dam=0;
+	int blpow = skill_immunity(co, skill_multiplier(M_SK(cn, SK_CLEAVE), cn)*2);
 	
 	if (flag==1)
 		chlog(cn, "Used Reap on %s", ch[co].name);
@@ -5759,7 +5758,7 @@ int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 		if (aggravate)
 			spell_aggravate(cn, co, hitpower, 0);
 		else if (tmp)
-			spell_bleed(cn, co, tmp);
+			spell_bleed(cn, co, co_orig?blpow*3/4:blpow);
 	}
 	
 	try_hit_debuff(cn, co, HIT_DEBUFF_LARGE);
