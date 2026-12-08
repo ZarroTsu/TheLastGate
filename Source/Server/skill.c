@@ -476,7 +476,7 @@ struct sk_tree sk_tree[10][12]={
 		{ "Pride",                         "50%% increased total Area of Effect.",
 		  6653,                            "" },
 		{ "Greed",                         "Enemies affected by your debuffs grant 2%% of ",
-		  6700,                            "damage taken as Hitpoints to the attacker." },
+		  6700,                            "hit damage taken as Hitpoints to the attacker." },
 		//"         '         '         ", "         '         '         '         '      "
 		{ "Lust",                          "50%% increased effect of recovery from all ",
 		  6706,                            "sources." },
