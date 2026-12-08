@@ -3981,6 +3981,9 @@ int use_soulstone_special(int cn, int in)
 	
 	switch (it[in].temp)
 	{
+		// Flask
+		case IT_FLASK: if (use_soulstone_replace_item(cn, in, IT_POT_N_MP, 1)) return 1; break;
+		
 		// Simple flowers
 		case IT_FLO_R: if (use_soulstone_replace_item(cn, in, IT_POT_M_HP, 3)) return 1; break;
 		case IT_FLO_G: if (use_soulstone_replace_item(cn, in, IT_POT_M_EN, 3)) return 1; break;

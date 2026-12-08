@@ -4648,6 +4648,8 @@ void remove_all_spells(int cn, int flag) // Card turn-ins & Lycan Shifting
 			if (bu[in].temp == SK_SANGUINE)               continue; // Sanguine
 			if (bu[in].temp == SK_DWLIGHT)                continue; // Darklight
 			if (bu[in].temp >= 104 && bu[in].temp <= 109) continue; // contract buffs/debuffs
+			if (bu[in].temp == SK_OPPRESSED)              continue;
+			if (bu[in].temp == SK_OPPRESSED2)             continue; // Don't remove Opression
 		}
 		if (bu[in].temp == 103)                           continue; // Don't remove food items
 		if (bu[in].temp == 254)                           continue; // Don't remove rpot/gpot/spot
