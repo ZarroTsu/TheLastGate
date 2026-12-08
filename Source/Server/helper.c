@@ -4312,10 +4312,10 @@ void show_map_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int tier)
 	if (flags[MM_P_XOSP]) do_char_log(cn, font, CFL_P_XOSP, flags[MM_P_XOSP]*RATE_P_XOSP);
 	if (flags[MM_P_XBSP]) do_char_log(cn, font, CFL_P_XBSP, flags[MM_P_XBSP]*RATE_P_XBSP);
 	if (flags[MM_N_EXEN]) do_char_log(cn, font, CFL_N_EXEN, flags[MM_N_EXEN]);
-	if (flags[MM_N_PLDB]) do_char_log(cn, font, CFL_N_PLDB, flags[MM_N_PLDB]*10);
-	if (flags[MM_N_PLHY]) do_char_log(cn, font, CFL_N_PLHY, flags[MM_N_PLHY]*50);
-	if (flags[MM_N_PLFR]) do_char_log(cn, font, CFL_N_PLFR, flags[MM_N_PLFR]*5);
-	if (flags[MM_N_PLST]) do_char_log(cn, font, CFL_N_PLST, flags[MM_N_PLST]*20);
+	if (flags[MM_N_PLDB]) do_char_log(cn, font, CFL_N_PLDB, flags[MM_N_PLDB]*RATE_N_PLDB);
+	if (flags[MM_N_PLHY]) do_char_log(cn, font, CFL_N_PLHY, flags[MM_N_PLHY]*RATE_N_PLHY);
+	if (flags[MM_N_PLFR]) do_char_log(cn, font, CFL_N_PLFR, flags[MM_N_PLFR]*RATE_N_PLFR);
+	if (flags[MM_N_PLST]) do_char_log(cn, font, CFL_N_PLST, flags[MM_N_PLST]*RATE_N_PLST);
 	if (flags[MM_P_PLXP]) do_char_log(cn, font, CFL_P_PLXP, flags[MM_P_PLXP]*RATE_P_PLXP);
 	
 	do_char_log(cn, font, " \n");

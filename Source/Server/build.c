@@ -7515,26 +7515,27 @@ void add_player_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG])
 	if (flags[MM_N_PLDB] && (bf = make_new_buff(cn, 106, BUF_SPR_DEBIL, 300, SP_DUR_MAPMOD, 0)))
 	{
 		strcpy(bu[bf].name, "* Debilitation");
-		for (m = 0; m<5; m++) bu[bf].attrib[m] = -(M_AT(cn, m)*flags[MM_N_PLDB]/10);
+		for (m = 0; m<5; m++) bu[bf].attrib[m] = -(M_AT(cn, m)*flags[MM_N_PLDB]*RATE_N_PLDB/100);
 		bu[bf].data[4] = 1; add_spell(cn, bf);
 	}
 	if (flags[MM_N_PLFR] && (bf = make_new_buff(cn, 107, BUF_SPR_FRAGI, 300, SP_DUR_MAPMOD, 0)))
 	{
 		strcpy(bu[bf].name, "* Fragility");
-		bu[bf].weapon = -(ch[cn].weapon*flags[MM_N_PLFR]/20);
-		bu[bf].armor = -(ch[cn].armor*flags[MM_N_PLFR]/20);
+		bu[bf].weapon = -(ch[cn].weapon*flags[MM_N_PLFR]*RATE_N_PLFR/100);
+		bu[bf].armor  = -(ch[cn].armor *flags[MM_N_PLFR]*RATE_N_PLFR/100);
 		bu[bf].data[4] = 1; add_spell(cn, bf);
 	}
 	if (flags[MM_N_PLST] && (bf = make_new_buff(cn, 108, BUF_SPR_STIGM, 300, SP_DUR_MAPMOD, 0)))
 	{
 		strcpy(bu[bf].name, "* Stigmatism");
-		bu[bf].skill[SK_PERCEPT] = -(M_SK(cn, SK_PERCEPT)*flags[MM_N_PLST]/5);
+		bu[bf].skill[SK_PERCEPT] = -(M_SK(cn, SK_PERCEPT)*flags[MM_N_PLST]*RATE_N_PLST/100);
 		bu[bf].data[4] = 1; add_spell(cn, bf);
 	}
 	if (flags[MM_N_PLHY] && (bf = make_new_buff(cn, 109, BUF_SPR_HYPRT, 300, SP_DUR_MAPMOD, 0)))
 	{
 		strcpy(bu[bf].name, "* Hyperthermia");
-		bu[bf].r_end = bu[bf].r_mana = -100*flags[MM_N_PLHY]/2;
+		bu[bf].r_end   = -(1000*flags[MM_N_PLHY]*RATE_N_PLHY/20);
+		bu[bf].r_mana  = -(1000*flags[MM_N_PLHY]*RATE_N_PLHY/20);
 		bu[bf].data[4] = 1; add_spell(cn, bf);
 	}
 }
@@ -8005,8 +8006,8 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 					}
 					
 					if (map_flavor[f].indoor) map[x + y * MAPX].flags |= MF_INDOORS;
-					if ((flags[MM_N_ARUW]==1 && (xc+yc)%2!=uw%2) || 
-						(flags[MM_N_ARUW]==2 && (xc+yc)%4!=uw  ) || (flags[MM_N_ARUW]==3))
+					if ((flags[MM_N_ARUW]==1 && (xc+yc+RANDOM(4))%2!=uw%2) || 
+						(flags[MM_N_ARUW]==2 && (xc+yc+RANDOM(4))%4!=uw  ) || (flags[MM_N_ARUW]==3))
 					{
 						build_drop(x, y, 0x40000000 | MF_UWATER); // MM_N_ARUW
 					}

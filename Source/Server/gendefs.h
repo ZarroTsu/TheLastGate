@@ -497,10 +497,14 @@ extern char *at_short[];
 #define CFL_N_ENFO		"  Enemies have %d%% more armor value\n"
 #define CFL_N_ENFS		"  Enemies are %d%% faster\n"
 #define CFL_N_ENWI		"  Enemies have %d%% more spellmod\n"
-#define CFL_N_PLDB		"  Players are %d%% debilitated\n"
-#define CFL_N_PLFR		"  Players are %d%% more fragile\n"
-#define CFL_N_PLST		"  Players are %d%% stigmatic\n"
-#define CFL_N_PLHY		"  Players are %d%% hyperthermic\n"
+#define CFL_N_PLDB		"  Players are debilitated (-%d%% attributes)\n"
+#define RATE_N_PLDB		5
+#define CFL_N_PLFR		"  Players are fragile (-%d%% WV and AV)\n"
+#define RATE_N_PLFR		5
+#define CFL_N_PLST		"  Players are stigmatic (-%d%% perception)\n"
+#define RATE_N_PLST		20
+#define CFL_N_PLHY		"  Players are hyperthermic (-%d en/s & mp/s)\n"
+#define RATE_N_PLHY		1
 #define CFL_N_ENTR		"  Enemies use %s tarot cards.\n"
 #define CFL_N_ARSP		"  Area contains %s spike traps\n"
 #define CFL_N_ARDT		"  Area contains %s hidden dart traps\n"
