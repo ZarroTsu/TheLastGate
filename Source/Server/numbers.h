@@ -1710,6 +1710,7 @@
 #define MSP_G			5603
 #define MSP_B			5604
 #define MSP_R			5601
+#define MSP_P			7077
 
 // Contract Templates
 #define MCT_CONTRACT	2507

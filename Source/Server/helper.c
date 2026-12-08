@@ -3975,6 +3975,34 @@ int use_soulstone_mod_reservation(int cn, int in)
 	return 1;
 }
 
+int use_soulstone_contract(int cn, int in, int in2)
+{
+	int v = 0;
+	
+	if (!in)  return 0;
+	if (!in2) return 0;
+	
+	if (!it[in].data[0])
+	{
+		do_char_log(cn, 1, "You must sign it first!\n");
+		return 0;
+	}
+	
+	if (it[in].sprite[I_I] == MSP_P)
+	{
+		do_char_log(cn, 0, "This contract has already been transformed.\n");
+		return 0;
+	}
+	
+	// idk
+	
+	it[in].sprite[I_I] = MSP_P;
+	it[in].flags |= IF_UPDATE;
+	
+	use_consume_item(cn, in2, 1);
+	do_char_log(cn, 3, "The contract was transformed by the soulstone.\n");
+}
+
 int use_soulstone_special(int cn, int in)
 {
 	int in2;
