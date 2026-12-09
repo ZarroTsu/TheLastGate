@@ -7439,16 +7439,27 @@ void do_mission_log(int cn, int mission, int rank, int tier)
 	do_char_log(cn, 1, " \n");
 	switch (mission)
 	{
-	case  1: do_char_log(cn, font, MSN_01 " (Rank: %2d)\n", rank); break;
-	case  2: do_char_log(cn, font, MSN_02 " (Rank: %2d)\n", rank); break;
-	case  3: do_char_log(cn, font, MSN_03 " (Rank: %2d)\n", rank); break;
-	case  4: do_char_log(cn, font, MSN_04 " (Rank: %2d)\n", rank); break;
-	case  5: do_char_log(cn, font, MSN_05 " (Rank: %2d)\n", rank); break;
-	case  6: do_char_log(cn, font, MSN_06 " (Rank: %2d)\n", rank); break;
-	case  7: do_char_log(cn, font, MSN_07 " (Rank: %2d)\n", rank); break;
-	case  8: do_char_log(cn, font, MSN_08 " (Rank: %2d)\n", rank); break;
-	case  9: do_char_log(cn, font, MSN_09 " (Rank: %2d)\n", rank); break;
-	default: do_char_log(cn, font, MSN_00 " (Rank: %2d)\n", rank); break;
+		case MM_M_DFAE: do_char_log(cn, font, MSN_01 " (Rank: %2d)\n", rank); break;
+		case MM_M_DADE: do_char_log(cn, font, MSN_02 " (Rank: %2d)\n", rank); break;
+		case MM_M_DACE: do_char_log(cn, font, MSN_03 " (Rank: %2d)\n", rank); break;
+		case MM_M_FTAR: do_char_log(cn, font, MSN_04 " (Rank: %2d)\n", rank); break;
+		case MM_M_FASH: do_char_log(cn, font, MSN_05 " (Rank: %2d)\n", rank); break;
+		case MM_M_FACH: do_char_log(cn, font, MSN_06 " (Rank: %2d)\n", rank); break;
+		case MM_M_TAPN: do_char_log(cn, font, MSN_07 " (Rank: %2d)\n", rank); break;
+		case MM_M_DFTC: do_char_log(cn, font, MSN_08 " (Rank: %2d)\n", rank); break;
+		case MM_M_DFTU: do_char_log(cn, font, MSN_09 " (Rank: %2d)\n", rank); break;
+		case MM_M_FTEX: do_char_log(cn, font, MSN_10 " (Rank: %2d)\n", rank); break;
+		case MM_M_FORG: do_char_log(cn, font, MSN_11 " (Rank: %2d)\n", rank); break;
+		case MM_M_MONA: do_char_log(cn, font, MSN_12 " (Rank: %2d)\n", rank); break;
+		case MM_M_SURV: do_char_log(cn, font, MSN_13 " (Rank: %2d)\n", rank); break;
+		case MM_M_STEA: do_char_log(cn, font, MSN_14 " (Rank: %2d)\n", rank); break;
+		case MM_M_CURI: do_char_log(cn, font, MSN_15 " (Rank: %2d)\n", rank); break;
+		case MM_M_ZEAL: do_char_log(cn, font, MSN_16 " (Rank: %2d)\n", rank); break;
+		case MM_M_DEMO: do_char_log(cn, font, MSN_17 " (Rank: %2d)\n", rank); break;
+		case MM_M_RIFT: do_char_log(cn, font, MSN_18 " (Rank: %2d)\n", rank); break;
+		case MM_M_REFL: do_char_log(cn, font, MSN_19 " (Rank: %2d)\n", rank); break;
+		case MM_M_ANTI: do_char_log(cn, font, MSN_20 " (Rank: %2d)\n", rank); break;
+		default: break;
 	}
 	do_char_log(cn, 1, " \n");
 }
@@ -8041,7 +8052,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 					ADD_FX_GMAGIC(ch[co].x, ch[co].y);
 					
 					do_mission_log(co, mission, rank, tier);
-					if (flags) show_map_flags(co, flags, tier);
+					if (flags) show_map_flags(co, flags, tier, mission);
 					add_player_flags(co, flags);
 				}
 			}
@@ -8057,7 +8068,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 		ADD_FX_GMAGIC(ch[cn].x, ch[cn].y);
 		
 		do_mission_log(cn, mission, rank, tier);
-		if (flags) show_map_flags(cn, flags, tier);
+		if (flags) show_map_flags(cn, flags, tier, mission);
 		add_player_flags(cn, flags);
 	}
 	else

@@ -4292,7 +4292,7 @@ int contract_has_flag(int in, int m)
 	return 0;
 }
 
-void show_map_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int tier)
+void show_map_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int tier, int mission)
 {
 	int font, n;
 	
@@ -4348,6 +4348,31 @@ void show_map_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int tier)
 	if (flags[MM_N_PLFR]) do_char_log(cn, font, CFL_N_PLFR, flags[MM_N_PLFR]*RATE_N_PLFR);
 	if (flags[MM_N_PLST]) do_char_log(cn, font, CFL_N_PLST, flags[MM_N_PLST]*RATE_N_PLST);
 	if (flags[MM_P_PLXP]) do_char_log(cn, font, CFL_P_PLXP, flags[MM_P_PLXP]*RATE_P_PLXP);
+	
+	if (mission>10)	switch (mission)
+	{
+		case MM_M_FORG: do_char_log(cn, 8, CFL_U_FORG_1);
+		                do_char_log(cn, 8, CFL_U_FORG_2); break;
+		case MM_M_MONA: do_char_log(cn, 8, CFL_U_MONA_1);
+		                do_char_log(cn, 8, CFL_U_MONA_2); break;
+		case MM_M_SURV: do_char_log(cn, 8, CFL_U_SURV_1);
+		                do_char_log(cn, 8, CFL_U_SURV_2); break;
+		case MM_M_STEA: do_char_log(cn, 8, CFL_U_STEA_1);
+		                do_char_log(cn, 8, CFL_U_STEA_2); break;
+		case MM_M_CURI: do_char_log(cn, 8, CFL_U_CURI_1);
+		                do_char_log(cn, 8, CFL_U_CURI_2); break;
+		case MM_M_ZEAL: do_char_log(cn, 8, CFL_U_ZEAL_1);
+		                do_char_log(cn, 8, CFL_U_ZEAL_2); break;
+		case MM_M_DEMO: do_char_log(cn, 8, CFL_U_DEMO_1);
+		                do_char_log(cn, 8, CFL_U_DEMO_2); break;
+		case MM_M_RIFT: do_char_log(cn, 8, CFL_U_RIFT_1);
+		                do_char_log(cn, 8, CFL_U_RIFT_2); break;
+		case MM_M_REFL: do_char_log(cn, 8, CFL_U_REFL_1);
+		                do_char_log(cn, 8, CFL_U_REFL_2); break;
+		case MM_M_ANTI: do_char_log(cn, 8, CFL_U_ANTI_1);
+		                do_char_log(cn, 8, CFL_U_ANTI_2); break;
+		default: break;
+	}
 	
 	do_char_log(cn, font, " \n");
 }

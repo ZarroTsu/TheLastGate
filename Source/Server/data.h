@@ -1452,6 +1452,16 @@ struct sk_tree
 #define MM_M_DFTC		 8
 #define MM_M_DFTU		 9
 #define MM_M_FTEX		10
+#define MM_M_FORG		11
+#define MM_M_MONA		12
+#define MM_M_SURV		13
+#define MM_M_STEA		14
+#define MM_M_CURI		15
+#define MM_M_ZEAL		16
+#define MM_M_DEMO		17
+#define MM_M_RIFT		18
+#define MM_M_REFL		19
+#define MM_M_ANTI		20
 
 #define MM_P_CHST		 0
 #define MM_P_SHRN		 1

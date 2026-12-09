@@ -726,19 +726,30 @@ void look_contract(int cn, int in, int desc)
 	}
 	switch (mission)
 	{
-		case  1: do_char_log(cn, font, MSN_CN MSN_01 "\n"); break;
-		case  2: do_char_log(cn, font, MSN_CN MSN_02 "\n"); break;
-		case  3: do_char_log(cn, font, MSN_CN MSN_03 "\n"); break;
-		case  4: do_char_log(cn, font, MSN_CN MSN_04 "\n"); break;
-		case  5: do_char_log(cn, font, MSN_CN MSN_05 "\n"); break;
-		case  6: do_char_log(cn, font, MSN_CN MSN_06 "\n"); break;
-		case  7: do_char_log(cn, font, MSN_CN MSN_07 "\n"); break;
-		case  8: do_char_log(cn, font, MSN_CN MSN_08 "\n"); break;
-		case  9: do_char_log(cn, font, MSN_CN MSN_09 "\n"); break;
-		default: do_char_log(cn, font, MSN_CN MSN_00 "\n"); break;
+		case MM_M_DFAE: do_char_log(cn, font, MSN_CN MSN_01 "\n"); break;
+		case MM_M_DADE: do_char_log(cn, font, MSN_CN MSN_02 "\n"); break;
+		case MM_M_DACE: do_char_log(cn, font, MSN_CN MSN_03 "\n"); break;
+		case MM_M_FTAR: do_char_log(cn, font, MSN_CN MSN_04 "\n"); break;
+		case MM_M_FASH: do_char_log(cn, font, MSN_CN MSN_05 "\n"); break;
+		case MM_M_FACH: do_char_log(cn, font, MSN_CN MSN_06 "\n"); break;
+		case MM_M_TAPN: do_char_log(cn, font, MSN_CN MSN_07 "\n"); break;
+		case MM_M_DFTC: do_char_log(cn, font, MSN_CN MSN_08 "\n"); break;
+		case MM_M_DFTU: do_char_log(cn, font, MSN_CN MSN_09 "\n"); break;
+		case MM_M_FTEX: do_char_log(cn, font, MSN_CN MSN_10 "\n"); break;
+		case MM_M_FORG: do_char_log(cn, font, MSN_CN MSN_11 "\n"); break;
+		case MM_M_MONA: do_char_log(cn, font, MSN_CN MSN_12 "\n"); break;
+		case MM_M_SURV: do_char_log(cn, font, MSN_CN MSN_13 "\n"); break;
+		case MM_M_STEA: do_char_log(cn, font, MSN_CN MSN_14 "\n"); break;
+		case MM_M_CURI: do_char_log(cn, font, MSN_CN MSN_15 "\n"); break;
+		case MM_M_ZEAL: do_char_log(cn, font, MSN_CN MSN_16 "\n"); break;
+		case MM_M_DEMO: do_char_log(cn, font, MSN_CN MSN_17 "\n"); break;
+		case MM_M_RIFT: do_char_log(cn, font, MSN_CN MSN_18 "\n"); break;
+		case MM_M_REFL: do_char_log(cn, font, MSN_CN MSN_19 "\n"); break;
+		case MM_M_ANTI: do_char_log(cn, font, MSN_CN MSN_20 "\n"); break;
+		default: break;
 	}
 	do_char_log(cn, 1, " \n");
-	if (desc || it[in].data[3])	show_map_flags(cn, flags, tier);
+	if (desc || it[in].data[3])	show_map_flags(cn, flags, tier, mission);
 	if (desc) do_char_log(cn, font, "%s\n", it[in].description);
 	look_god_details(cn, in);
 }

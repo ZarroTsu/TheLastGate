@@ -439,7 +439,7 @@ void set_cap(int cn, int nr);
 int start_contract(int cn, int in);
 int get_tier_font(int tier);
 int contract_has_flag(int in, int m);
-void show_map_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int tier);
+void show_map_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int tier, int mission);
 void clear_map_buffs(int cn, int flag);
 void add_map_progress(int loc);
 void add_map_goal(int loc, int v);
