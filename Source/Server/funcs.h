@@ -358,7 +358,7 @@ int build_copy_rect(int fx, int fy, int tx, int ty, int w, int h);
 void build_clean_lights(int fx, int fy, int tx, int ty);
 int build_item(int nr, int x, int y);
 void pop_tick(void);
-void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG]);
+void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int mission, int tier);
 int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], int mission, int tier, int inc);
 void build_dw_square(int cn, int x, int y);
 void check_build_dw(int cn);

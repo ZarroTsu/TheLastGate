@@ -1456,8 +1456,8 @@ struct sk_tree
 #define MM_M_MONA		12
 #define MM_M_SURV		13
 #define MM_M_STEA		14
-#define MM_M_CURI		15
-#define MM_M_ZEAL		16
+#define MM_M_ZEAL		15
+#define MM_M_CURI		16
 #define MM_M_DEMO		17
 #define MM_M_RIFT		18
 #define MM_M_REFL		19

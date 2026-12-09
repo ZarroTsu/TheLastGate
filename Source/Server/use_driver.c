@@ -3173,7 +3173,7 @@ int use_map_artifact(int cn, int in)
 	if (!use_create_item(cn, in)) return 0;
 	
 	// Contract progress
-	if (CONT_SCEN(cn)==4) 
+	if (CONT_SCEN(cn)==4 || CONT_SCEN(cn)==14) 
 	{
 		add_map_progress(CONT_NUM(cn));
 		if (CONT_PROG(cn)>=CONT_GOAL(cn)) 
@@ -3189,6 +3189,8 @@ int use_create_map_nme(int cn, int tier, int in, int base, int tarot, int x, int
 	int spawnT = 350, co, bf, fl, flags[NUM_MAP_POS+NUM_MAP_NEG] = {0};
 	int r1=1, r2=2, r3=3;
 	
+	if (IS_SANEITEM(in) && it[in].data[1] == MM_M_DEMO) base += RANDOM(9);
+	
 	co = generate_map_enemy(cn, spawnT, RANDOM(NUM_MAP_ENEM)+11, x, y, base, affix, tarot);
 	if (!co) return 0;
 	
@@ -3203,7 +3205,7 @@ int use_create_map_nme(int cn, int tier, int in, int base, int tarot, int x, int
 		if ((fl = it[in].data[8]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r3;
 	}
 	
-	add_monster_flags(cn, co, flags);
+	add_monster_flags(cn, co, flags, IS_SANEITEM(in)?it[in].data[1]:1, IS_SANEITEM(in)?it[in].data[2]:1);
 	
 	return co;
 }
@@ -3252,14 +3254,14 @@ int use_map_pentigram(int cn, int in)
 	}
 	
 	// Contract progress
-	if (CONT_SCEN(cn)==7) 
+	if (CONT_SCEN(cn)==7 || CONT_SCEN(cn)==17) 
 	{
 		add_map_progress(CONT_NUM(cn));
 		do_char_log(cn, 1, "You touched the pentagram. That's %d of %d.\n", CONT_PROG(cn), CONT_GOAL(cn));
 		if (CONT_PROG(cn)>=CONT_GOAL(cn)) 
 		{
 			do_char_log(cn, 2, "That's all of them! You're good to go!\n");
-			do_give_exp(cn, get_pent_value(base*3+RANDOM(base*2)-RANDOM(base)), 0, -1, 0);
+			do_give_exp(cn, get_pent_value(base*3+RANDOM(base*2)-RANDOM(base))*CONT_SCEN(cn)==17?5:1, 0, -1, 0);
 		}
 	}
 	
@@ -3271,14 +3273,9 @@ int use_map_chest(int cn, int in)
 	// data 0 = rank
 	int in2, n, rank, tier;
 	
-	if (cn==0)
-	{
-		return 0;
-	}
-	if (it[in].active)
-	{
-		return 0;
-	}
+	if (cn==0)         return 0;
+	if (it[in].active) return 0;
+	
 	for (n = 0; n < 10; n++)
 	{
 		if (it[in].skill[n][I_I]*100+it[in].skill[n][I_A] == cn)
@@ -3437,7 +3434,7 @@ int use_map_chest(int cn, int in)
 	}
 	
 	// Contract progress
-	if (!it[in].data[3] && CONT_SCEN(cn)==6)
+	if (!it[in].data[3] && (CONT_SCEN(cn)==6 || CONT_SCEN(cn)==16))
 	{
 		add_map_progress(CONT_NUM(cn));
 		if (CONT_PROG(cn)>=CONT_GOAL(cn)) 
@@ -3445,7 +3442,7 @@ int use_map_chest(int cn, int in)
 		else
 			do_char_log(cn, 1, "%d down, %d to go.\n", CONT_PROG(cn), (CONT_GOAL(cn)-CONT_PROG(cn)));
 	}
-	else if (CONT_SCEN(cn)==6)
+	else if (CONT_SCEN(cn)==6 || CONT_SCEN(cn)==16)
 	{
 		do_char_log(cn, 1, "%d down, %d to go.\n", CONT_PROG(cn), (CONT_GOAL(cn)-CONT_PROG(cn)));
 	}
@@ -3624,7 +3621,7 @@ int use_map_shrine(int cn, int in)
 					base = max(15, (rank-5)*5 + 15);
 					use_create_map_nme(cc, tier, cont_in, base+2, tarot, it[in].x, it[in].y, 4+boosted);
 					use_create_map_nme(cc, tier, cont_in, base+2, tarot, it[in].x, it[in].y, 4+boosted);
-					if (CONT_SCEN(cn)==1 || CONT_SCEN(cn)==3)
+					if (CONT_SCEN(cn)==1 || CONT_SCEN(cn)==3 || CONT_SCEN(cn)==11 || CONT_SCEN(cn)==13)
 					{
 						add_map_goal(maploc, 2);
 					}
@@ -3747,7 +3744,7 @@ int use_map_shrine(int cn, int in)
 	}
 	
 	// Contract progress
-	if (!it[in].data[7] && CONT_SCEN(cn)==5) 
+	if (!it[in].data[7] && (CONT_SCEN(cn)==5 || CONT_SCEN(cn)==15)) 
 	{
 		add_map_progress(CONT_NUM(cn));
 		if (CONT_PROG(cn)>=CONT_GOAL(cn)) 
@@ -3755,7 +3752,7 @@ int use_map_shrine(int cn, int in)
 		else
 			do_char_log(cn, 1, "%d down, %d to go.\n", CONT_PROG(cn), (CONT_GOAL(cn)-CONT_PROG(cn)));
 	}
-	else if (CONT_SCEN(cn)==5) 
+	else if (CONT_SCEN(cn)==5 || CONT_SCEN(cn)==15) 
 	{
 		do_char_log(cn, 1, "%d down, %d to go.\n", CONT_PROG(cn), (CONT_GOAL(cn)-CONT_PROG(cn)));
 	}

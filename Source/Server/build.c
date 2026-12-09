@@ -7464,7 +7464,7 @@ void do_mission_log(int cn, int mission, int rank, int tier)
 	do_char_log(cn, 1, " \n");
 }
 
-void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG])
+void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int mission, int tier)
 {
 	int bf;
 	
@@ -7516,10 +7516,48 @@ void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG])
 	{
 		ch[cn].gold += do_char_score(cn)*flags[MM_P_ENGL]*RATE_P_ENGL;
 	}
+	// Monarchy
+	if (mission==MM_M_MONA && !(ch[co].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, SK_OPPRESSED2, min(6780, 6761+tier-1), tier, SP_DUR_MAPMOD, 0)))
+	{
+		strcpy(bu[bf].name, "* Oppressed");
+		
+		for (m = 0; m<5; m++) bu[bf].attrib[m] = -(min(127, tier/2));
+		for (m = 0; m<50; m++) bu[bf].skill[m] = -(min(127, (tier+1)/2));
+		
+		bu[bf].active = bu[bf].duration = 1;
+		bu[bf].flags  = BF_PERMASPELL;
+		
+		add_spell(cn, bf);
+	}
+	if (mission==MM_M_MONA && (ch[co].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, 110, BUF_SPR_POME, 23+tier*17+RANDOM(7+tier*13), SP_DUR_MAPMOD, 0)))
+	{
+		strcpy(bu[bf].name, "* Bonus OSP");
+		bu[bf].data[4] = 1; add_spell(cn, bf);
+	}
+	// Survival
+	if (mission==MM_M_SURV && !(ch[co].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, SK_FROSTBITE, BUF_SPR_FROSTB, 1, SP_DUR_MAPMOD, 0)))
+	{
+		strcpy(bu[bf].name, "* Frostbite");
+		
+		bu[bf].active  = bu[bf].duration = 1;
+		bu[bf].flags   = BF_PERMASPELL;
+		bu[bf].data[1] = SP_DUR_FROSTBITE;
+		bu[bf].data[2] = 1;
+		
+		add_spell(cn, bf);
+	}
+	// Stealth
+	if (mission==MM_M_STEA && (bf = make_new_buff(cn, 109, BUF_SPR_STIGM, 300, SP_DUR_MAPMOD, 0)))
+	{
+		strcpy(bu[bf].name, "* Stigmatism");
+		bu[bf].skill[SK_PERCEPT] = -(M_SK(cn, SK_PERCEPT)*RATE_N_PLST/100);
+		bu[bf].gethit_dam = 20 + tier*10;
+		bu[bf].data[4] = 1; add_spell(cn, bf);
+	}
 	do_update_char(cn);
 }
 
-void add_player_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG])
+void add_player_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int mission, int tier)
 {
 	int bf, m;
 	
@@ -7549,6 +7587,29 @@ void add_player_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG])
 		bu[bf].r_mana  = -(1000*flags[MM_N_PLHY]*RATE_N_PLHY/20);
 		bu[bf].data[4] = 1; add_spell(cn, bf);
 	}
+	if (mission==MM_M_MONA && (bf = make_new_buff(cn, SK_OPPRESSED2, min(6780, 6761+tier-1), tier, SP_DUR_MAPMOD, 0)))
+	{
+		strcpy(bu[bf].name, "* Oppressed");
+		
+		for (m = 0; m<5; m++) bu[bf].attrib[m] = -(min(127, tier/2));
+		for (m = 0; m<50; m++) bu[bf].skill[m] = -(min(127, (tier+1)/2));
+		
+		bu[bf].active = bu[bf].duration = 1;
+		bu[bf].flags  = BF_PERMASPELL;
+		
+		add_spell(cn, bf); do_char_log(cn, 0, "You feel something press down on you.\n");
+	}
+	if (mission==MM_M_SURV && (bf = make_new_buff(cn, SK_FROSTBITE, BUF_SPR_FROSTB, 1, SP_DUR_MAPMOD, 0)))
+	{
+		strcpy(bu[bf].name, "* Frostbite");
+		
+		bu[bf].active  = bu[bf].duration = 1;
+		bu[bf].flags   = BF_PERMASPELL;
+		bu[bf].data[1] = SP_DUR_FROSTBITE;
+		bu[bf].data[2] = 1;
+		
+		add_spell(cn, bf); do_char_log(cn, 0, "The cold is overwhelming.\n");
+	}
 }
 
 int add_map_chest(int x, int y, int mission, int goal, int rank, int tier, int ngm)
@@ -7570,6 +7631,8 @@ int add_map_chest(int x, int y, int mission, int goal, int rank, int tier, int n
 		it[co].data[2] = ngm;
 	}
 	
+	// todo: ~ of Curios
+	
 	return goal;
 }
 
@@ -7586,7 +7649,8 @@ int add_map_shrine(int x, int y, int mission, int goal, int rank, int tier, int 
 		{
 			case  1:	it[co].sprite[I_I] = 16812; it[co].data[0] = 1; break;
 			case  2:	it[co].sprite[I_I] = 16813; it[co].data[0] = 2; break;
-			default:	it[co].sprite[I_I] = 16814; it[co].data[0] = 3; break;
+			case  3:	it[co].sprite[I_I] = 16814; it[co].data[0] = 3; break;
+			default: break;
 		}
 		it[co].data[1] = RANDOM(6);
 		it[co].data[2] = rank;
@@ -7596,6 +7660,8 @@ int add_map_shrine(int x, int y, int mission, int goal, int rank, int tier, int 
 		it[co].data[6] = ngm;
 		it[co].data[8] = cc;
 	}
+	
+	// todo: ~ of Zealotry
 	
 	return goal;
 }
@@ -7621,7 +7687,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 {
 	int start_x=0, start_y=0;
 	int n, m, in, in2, x, y, xc, yc, xt, yt, xx, yy, maploc=1;
-	int t, s, f, co, cz, cont_in, en1, en2, en1c=0, en2c=0, base, spawnT = 350, affix=0, i, j, bf, uw = 0;
+	int t, s, f, co, cz, cont_in, en1, en2, en3, en1c=0, en2c=0, base, spawnT = 350, affix=0, i, j, bf, uw = 0;
 	int tarot = 0, goal = 0, mdiv = 0;
 	int ngm = 1, bgm=0, bcl=0, clflp = 0, panic = 0;
 	int art_rng = 0, art_set = 0, shr_rng = 0, shr_set = 0, gem_set = 0;
@@ -7640,6 +7706,18 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 		case MM_M_DFTC: goal = 1; art_rng = RANDOM(6); break;	// 8 : Defeat the coward
 		case MM_M_DFTU: goal = 1; art_rng = RANDOM(6); break;	// 9 : Defeat the unique enemy
 		case MM_M_FTEX: break;									//10 : Find the exit
+		//
+		case MM_M_FORG: break;									//11 : of forging (Defeat all enemies)
+		case MM_M_MONA: mdiv = RANDOM(7)+1; break;				//12 : of monarchy (Defeat a divine enemy)
+		case MM_M_SURV:           art_rng = RANDOM(3); break;	//13 : of survival (Defeat a cruel enemy)
+		case MM_M_STEA: goal = 1; art_rng = RANDOM(6); break;	//14 : of stealth (Find the artifact)
+		case MM_M_ZEAL: break;									//15 : of zealotry (Find all shrines)
+		case MM_M_CURI: break;									//16 : of curios (Find all chests)
+		case MM_M_DEMO: goal = 5; art_rng = RANDOM(6); break;	//17 : of demons (Touch all the pentagrams)
+		case MM_M_RIFT: goal = 2; art_rng = RANDOM(3); break;	//18 : of rifts (Defeat the coward)
+		case MM_M_REFL: goal = 1; art_rng = RANDOM(6); break;	//19 : of reflection (Defeat the unique enemy)
+		case MM_M_ANTI: break;									//20 : of anticipation (Find the exit)
+		//
 		default: break;
 	}
 	
@@ -7711,6 +7789,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 	f = RANDOM(sizeof(map_flavor) / sizeof(map_flavor[0]));		// Map 'flavor' for the tileset
 	en1 = RANDOM(NUM_MAP_ENEM)+11;								// Monster template choice 1
 	en2 = RANDOM(NUM_MAP_ENEM)+11;								// Monster template choice 2
+	en3 = RANDOM(NUM_MAP_ENEM)+11;								// Monster template choice 3
 	base = max(10, (rank-5) * 11/2 + 10);						// Power level of monsters spawned
 	clflp = RANDOM(2);											// Randomly flip the X/Y layout of the map
 	shr_rng = RANDOM(3);										// Randomize shrine placement
@@ -7813,6 +7892,18 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 								build_drop(x, y, 0x20000000 | 16653);
 								map[x + y * MAPX].flags |= MF_DEATHTRAP;
 							}
+							else if (mission == MM_M_ANTI && RANDOM(6-tier)==0)	// ~ of anticipation
+							{
+								if (!RANDOM(3))		// Spike traps
+								{
+									build_drop(x, y, 0x20000000 | 16653);
+									map[x + y * MAPX].flags |= MF_DEATHTRAP;
+								}
+								else				// Dart traps
+								{
+									build_drop(x, y, 2787);
+								}
+							}
 							else
 							{
 								build_drop(x, y, map_flavor[f].scenery[RANDOM(MAP_NUM_SCEN)]);
@@ -7831,7 +7922,10 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 								case  1:
 									if (shr_rng == shr_set)
 									{
-										goal = add_map_shrine(x, y, mission, goal, rank, tier, cont_in, tarot, ngm, cc);
+										if (mission == MM_M_CURI) // ~ of Curios
+											goal = add_map_chest(x, y, mission, goal, rank, tier, ngm);
+										else
+											goal = add_map_shrine(x, y, mission, goal, rank, tier, cont_in, tarot, ngm, cc);
 									}
 									else
 									{
@@ -7855,7 +7949,10 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									if ((flags[MM_P_SHRN]==1 && xsh_rng == xsh_set) || 
 										(flags[MM_P_SHRN]==2 && xsh_rng != xsh_set) || (flags[MM_P_SHRN]==3))
 									{
-										goal = add_map_shrine(x, y, mission, goal, rank, tier, cont_in, tarot, ngm, cc);
+										if (mission == MM_M_CURI) // ~ of Curios
+											goal = add_map_chest(x, y, mission, goal, rank, tier, ngm);
+										else
+											goal = add_map_shrine(x, y, mission, goal, rank, tier, cont_in, tarot, ngm, cc);
 									}
 									xsh_set++;
 									break;
@@ -7866,7 +7963,26 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									if (s==10 && !flags[MM_N_EXTY]) break;
 									// Divine Enemy
 									if (s==13 && !flags[MM_N_EXDV]) break;
-									//
+									// Pentagrams ~ of demons
+									if (mission == MM_M_DEMO)
+									{
+										in2 = build_item(MCT_PENTIGRAM, x, y);
+										if (in2) 
+										{
+											it[in2].data[0] = rank;
+											it[in2].data[1] = cont_in;
+											it[in2].data[2] = tarot;
+											it[in2].data[3] = cc;
+											goal++;
+										}
+										continue;
+									}
+									// ~ of anticipation ~ no enemies!
+									if (mission == MM_M_ANTI)
+									{
+										continue;
+									}
+									// Spawn the enemy
 									if ((s==2) || (s==10 && (flags[MM_N_EXTY]==1 && xen_rng == xen_set) || 
 										(flags[MM_N_EXTY]==2 && xen_rng != xen_set) || (flags[MM_N_EXTY]==3)) ||
 										(s==13 && (flags[MM_N_EXDV]==1 && xdv_rng == xdv_set) || 
@@ -7892,7 +8008,16 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 											}
 											if (co && mission==MM_M_DFAE) goal++;
 											if (co && mission==MM_M_DADE && affix==3) goal++;
-											
+											if (co && mission==MM_M_FORG)
+											{
+												goal++;
+												// todo: give magic gear
+											}
+											if (co && mission==MM_M_MONA && affix==3)
+											{
+												goal++;
+												ch[co].flags |= CF_EXTRACRIT;
+											}
 											if (s==2 && flags[MM_P_DRGM])
 											{
 												if ((gem_rng[0] == gem_set) || 
@@ -7903,7 +8028,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 													god_give_char(in2, co);
 												}
 											}
-											if (co) add_monster_flags(cc, co, flags);
+											if (co) add_monster_flags(cc, co, flags, mission, tier);
 											if (s==13) break;
 										}
 									}
@@ -7931,19 +8056,24 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									if (flags[MM_N_EXEN])
 									{
 										for (n = 0; n < flags[MM_N_EXEN]; n++)
-										{
 											co = generate_map_enemy(cc, spawnT, RANDOM(NUM_MAP_ENEM)+11, x, y, base+2, 4, tarot);
-										}
 									}
-									if (co && (mission==MM_M_DFAE || mission==MM_M_DACE)) goal++;
-									if (co) add_monster_flags(cc, co, flags);
+									// Cruel enemies at exit ~ of survival
+									if (mission==MM_M_SURV)
+									{
+										for (n = 0; n < tier; n++)
+											co = generate_map_enemy(cc, spawnT, RANDOM(NUM_MAP_ENEM)+11, x, y, base+2, 4, tarot);
+										ch[co].flags |= CF_EXTRACRIT;
+									}
+									if (co && (mission==MM_M_DFAE || mission==MM_M_DACE || mission==MM_M_SURV)) goal++;
+									if (co) add_monster_flags(cc, co, flags, mission, tier);
 									co = 0;
 									if (mission==MM_M_DACE)	// 2nd boss at portal
 									{
 										co = generate_map_enemy(cc, spawnT, RANDOM(NUM_MAP_ENEM)+11, x, y, base+3, 4, tarot);
 									}
 									if (co && (mission==MM_M_DFAE || mission==MM_M_DACE)) goal++;
-									if (co) add_monster_flags(cc, co, flags);
+									if (co) add_monster_flags(cc, co, flags, mission, tier);
 									co = build_item(MM_EXIT, x, y);
 									if (co)
 									{
@@ -7962,16 +8092,56 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									// Cowardly Enemy
 									if (mission==MM_M_DFTC && art_rng == art_set)
 									{
-										co = generate_map_enemy(cc, spawnT, RANDOM(NUM_MAP_ENEM)+11, x, y, base+3, 5, tarot);
+										co = generate_map_enemy(cc, spawnT, en3, x, y, base+3, 5, tarot);
+									}
+									// Cowardly Enemy ~ of rifts
+									else if (mission==MM_M_RIFT && (art_rng == art_set || art_rng + RANDOM(3)+1 == art_set))
+									{
+										co = generate_map_enemy(cc, spawnT, en3, x, y, base+3, 5, tarot);
+										// ~ give portal
+										if (co && (in2 = god_create_item(IT_CORRUPTOR)))
+										{
+											ch[co].citem = in2;
+											it[in2].carried = co;
+											it[in2].corruption = 555;
+										}
 									}
 									// Legendary Enemy
 									else if (mission==MM_M_DFTU && art_rng == art_set)
 									{
 										co = generate_map_enemy(cc, spawnT, RANDOM(NUM_LEG_ENEM)+11+NUM_MAP_ENEM, x, y, base+4, 6, 3);
 									}
+									// Legendary Enemy ~ of reflection
+									else if (mission==MM_M_REFL && art_rng == art_set)
+									{
+										// todo: reflection code
+										// todo: give scroll
+									}
+									// Extra chests ~ of survival
+									else if (mission==MM_M_SURV && (art_rng == art_set || art_rng + RANDOM(3)+1 == art_set))
+									{
+										add_map_chest(x, y, mission, goal, rank, tier, ngm);
+									}
+									// ~ of Zealotry ~ Extra Shrine of Augmentation
+									else if (mission==MM_M_ZEAL && art_rng == art_set)
+									{
+										// todo: shrine of augmentation
+									}
+									// ~ of Zealotry ~ Extra Rogue Enemies
+									else if (mission==MM_M_ZEAL && art_rng != art_set)
+									{
+										co = generate_map_enemy(cc, spawnT, en3, x, y, base+2, 0, tarot);
+										if (co)
+										{
+											sprintf(ch[co].name, "Rogue %s", ch[co].name);
+											ch[co].flags |= (CF_EXTRACRIT | CF_EXTRAEXP);
+											ch[co].data[CHD_GROUP  ] += 1;
+											ch[co].data[CHD_GROUP+1] += 1;
+										}
+									}
 									// Increment defeat-all-enemies counter, add map buffs to monster
-									if (co && mission==MM_M_DFAE) goal++;
-									if (co) add_monster_flags(cc, co, flags);
+									if (co && (mission==MM_M_DFAE || mission==MM_M_FORG)) goal++;
+									if (co) add_monster_flags(cc, co, flags, mission, tier);
 									// Artifact
 									if (mission == MM_M_FTAR && art_rng == art_set)
 									{
@@ -7980,13 +8150,13 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									// Pentagrams
 									if (mission == MM_M_TAPN && art_rng != art_set)
 									{
-										co = build_item(MCT_PENTIGRAM, x, y);
-										if (co) 
+										in2 = build_item(MCT_PENTIGRAM, x, y);
+										if (in2) 
 										{
-											it[co].data[0] = rank;
-											it[co].data[1] = cont_in;
-											it[co].data[2] = tarot;
-											it[co].data[3] = cc;
+											it[in2].data[0] = rank;
+											it[in2].data[1] = cont_in;
+											it[in2].data[2] = tarot;
+											it[in2].data[3] = cc;
 										}
 									}
 									art_set++;
@@ -8053,7 +8223,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 					
 					do_mission_log(co, mission, rank, tier);
 					if (flags) show_map_flags(co, flags, tier, mission);
-					add_player_flags(co, flags);
+					add_player_flags(co, flags, mission, tier);
 				}
 			}
 		}
@@ -8069,7 +8239,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 		
 		do_mission_log(cn, mission, rank, tier);
 		if (flags) show_map_flags(cn, flags, tier, mission);
-		add_player_flags(cn, flags);
+		add_player_flags(cn, flags, mission, tier);
 	}
 	else
 	{

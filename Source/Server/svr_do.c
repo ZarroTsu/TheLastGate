@@ -8388,11 +8388,11 @@ void do_char_killed(int cn, int co, int pentsolve)
 			os = 0;
 			switch (CONT_SCEN(cn))
 			{
-				case  1: if (IS_CON_NME(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
-				case  2: if (IS_CON_DIV(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
-				case  3: if (IS_CON_CRU(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
-				case  8: if (IS_CON_COW(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
-				case  9: if (IS_CON_UNI(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
+				case  1: case 11: if (IS_CON_NME(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
+				case  2: case 12: if (IS_CON_DIV(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
+				case  3: case 13: if (IS_CON_CRU(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
+				case  8: case 18: if (IS_CON_COW(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
+				case  9: case 19: if (IS_CON_UNI(co)) { add_map_progress(CONT_NUM(cn)); os++; } break;
 				default: break;
 			}
 			if (os && CONT_PROG(cn)>=CONT_GOAL(cn)) 
@@ -8512,11 +8512,11 @@ void do_char_killed(int cn, int co, int pentsolve)
 			os = 0;
 			switch (CONT_SCEN(cc))
 			{
-				case  1: if (IS_CON_NME(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
-				case  2: if (IS_CON_DIV(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
-				case  3: if (IS_CON_CRU(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
-				case  8: if (IS_CON_COW(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
-				case  9: if (IS_CON_UNI(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
+				case  1: case 11: if (IS_CON_NME(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
+				case  2: case 12: if (IS_CON_DIV(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
+				case  3: case 13: if (IS_CON_CRU(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
+				case  8: case 18: if (IS_CON_COW(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
+				case  9: case 19: if (IS_CON_UNI(co)) { add_map_progress(CONT_NUM(cc)); os++; } break;
 				default: break;
 			}
 			if (os && CONT_PROG(cc)>=CONT_GOAL(cc)) 
@@ -9952,6 +9952,8 @@ int do_hurt(int cn, int co, int dam, int type)
 					kill_osp = bu[in].power;
 				if (bu[in].temp==108) // tree bonus osp
 					kill_bos = bu[in].power;
+				if (bu[in].temp==110) // map bonus osp ~ of monarchy
+					kill_osp += bu[in].power;
 			}
 			if (IS_GLOB_MAYHEM) tmp += tmp / 5;
 			if (ch[co].flags & CF_EXTRAEXP)  tmp = tmp * 2;
@@ -13955,7 +13957,7 @@ void do_regenerate(int cn)
 				// Frostbite debuff -- alleviate if outside of blizzard
 				if (bu[in].temp==SK_FROSTBITE)
 				{
-					if (!IS_IN_BLIZZ(ch[cn].x, ch[cn].y) || bu[in].data[2] == 0)
+					if ((!IS_IN_BLIZZ(ch[cn].x, ch[cn].y) && !CONT_NUM(cn)) || bu[in].data[2] == 0)
 						bu[in].data[1] -= 10;
 					else
 						bu[in].data[1]++;
@@ -13980,7 +13982,7 @@ void do_regenerate(int cn)
 					}
 				}
 				
-				if (bu[in].temp==SK_OPPRESSED2 && !IS_IN_AQUE(ch[cn].x, ch[cn].y))
+				if (bu[in].temp==SK_OPPRESSED2 && !IS_IN_AQUE(ch[cn].x, ch[cn].y) && !CONT_NUM(cn))
 				{
 					do_char_log(cn, 1, "The pressure on you was lifted.\n");
 					bu[in].used = USE_EMPTY;
