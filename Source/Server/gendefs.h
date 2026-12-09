@@ -459,7 +459,16 @@ extern char *at_short[];
 #define MSN_07			"Touch all the pentagrams!"
 #define MSN_08			"Defeat the timid enemy!"
 #define MSN_09			"Defeat the unique enemy!"
-
+#define MSN_10			"Find the exit!"
+#define MSN_11			"Defeat all enemies!"
+#define MSN_12			"Defeat all divine enemies!"
+#define MSN_13			"Defeat all cruel enemies!"
+#define MSN_14			"Find the artifact!"
+#define MSN_15			"Find all the shrines!"
+#define MSN_16			"Find all the chests!"
+#define MSN_17			"Touch all the pentagrams!"
+#define MSN_18			"Defeat the timid enemy!"
+#define MSN_19			"Defeat the unique enemy!"
 // 						"!        .         .   |     .         .        !"
 #define CFL_P_CHST		"  Area has %d additional chests\n"
 #define CFL_P_SHRN		"  Area has %d additional shrines\n"
@@ -509,6 +518,47 @@ extern char *at_short[];
 #define CFL_N_ARSP		"  Area contains %s spike traps\n"
 #define CFL_N_ARDT		"  Area contains %s hidden dart traps\n"
 #define CFL_N_ARFL		"  Area contains %s open flames\n"
+// 						"!        .         .   |     .         .        !"
+#define CFL_U_ANTI_N	" of Anticipation"
+#define CFL_U_ANTI_T	10
+#define CFL_U_ANTI_1	"  Area has no enemies."
+#define CFL_U_ANTI_2	"  Area has additional traps."
+#define CFL_U_FORG_N	" of Forging"
+#define CFL_U_FORG_T	11
+#define CFL_U_FORG_1	"  Enemies use magic weapons and armor."
+#define CFL_U_FORG_2	"  Enemies drop additional smithing stones."
+#define CFL_U_MONA_N	" of Monarchy"
+#define CFL_U_MONA_T	12
+#define CFL_U_MONA_1	"  Players and non-Divine enemies are Oppressed."
+#define CFL_U_MONA_2	"  Divine enemies award additional Contract Pts."
+#define CFL_U_SURV_N	" of Survival"
+#define CFL_U_SURV_T	13
+#define CFL_U_SURV_1	"  Players and non-Cruel enemies are frostbitten."
+#define CFL_U_SURV_2	"  Area contains additional chests."
+#define CFL_U_STEA_N	" of Stealth"
+#define CFL_U_STEA_T	14
+#define CFL_U_STEA_1	"  Enemies are Stigmatic."
+#define CFL_U_STEA_2	"  Enemies gain additional Thorns."
+#define CFL_U_CURI_N	" of Curios"
+#define CFL_U_CURI_T	15
+#define CFL_U_CURI_1	"  All shrines are converted into chests."
+#define CFL_U_CURI_2	"  Chests contain a selection of unusual items."
+#define CFL_U_ZEAL_N	" of Zealotry"
+#define CFL_U_ZEAL_T	16
+#define CFL_U_ZEAL_1	"  Area contains additional rogue enemies."
+#define CFL_U_ZEAL_2	"  Area contains a Shrine of Augmentation."
+#define CFL_U_DEMO_N	" of Demons"
+#define CFL_U_DEMO_T	17
+#define CFL_U_DEMO_1	"  Area has no enemies."
+#define CFL_U_DEMO_2	"  Area has additional high-value pentagrams."
+#define CFL_U_DARK_N	" of Rifts"
+#define CFL_U_DARK_T	18
+#define CFL_U_DARK_1	"  Area contains an additional timid enemy."
+#define CFL_U_DARK_2	"  Timid enemies drop unusual portals."
+#define CFL_U_REFL_N	" of Reflection"
+#define CFL_U_REFL_T	19
+#define CFL_U_REFL_1	"  Unique enemy is a copy of %s."
+#define CFL_U_REFL_2	"  Unique enemy drops an additional scroll."
 // 						"!        .         .   |     .         .        !"
 
 // -------- Special Item Descriptions -------- //
