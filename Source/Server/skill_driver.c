@@ -3564,7 +3564,7 @@ int skill_rally(int cn, int power)
 	for (x = xf; x<=xt; x++) for (y = yf; y<=yt; y++)
 	{
 		if (sqr(xc - x) + sqr(yc - y) > (sqr(r)/10000)) continue;
-		if (co = map[x + y * MAPX].ch)
+		if (IS_LIVINGCHAR(co = map[x + y * MAPX].ch) && do_char_can_see(cn, co, 1))
 		{
 			if (co!=cn)
 			{

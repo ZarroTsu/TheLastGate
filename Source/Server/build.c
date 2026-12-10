@@ -7681,6 +7681,88 @@ int get_random_gemstone(void)
 	return item[in];
 }
 
+int forge_magic_gear(int cn)
+{
+	int in, v=ch[cn].skill[SK_HAND][0];
+	static int helm[]  = {
+		IT_HELM_BRNZ, IT_HELM_STEL, IT_HELM_GOLD, IT_HELM_EMER, IT_HELM_CRYS, 
+		IT_HELM_TITN, IT_HELM_ADAM, IT_HELM_CAST, IT_HELM_ADEP, IT_HELM_WIZR, 
+		IT_HELM_DAMA, IT_HELM_LIZR, IT_HELM_AZUR, IT_HELM_MIDN, IT_HELM_IVOR
+	};
+	static int body[]  = {
+		IT_BODY_BRNZ, IT_BODY_STEL, IT_BODY_GOLD, IT_BODY_EMER, IT_BODY_CRYS, 
+		IT_BODY_TITN, IT_BODY_ADAM, IT_BODY_CAST, IT_BODY_ADEP, IT_BODY_WIZR, 
+		IT_BODY_DAMA, IT_BODY_LIZR, IT_BODY_AZUR, IT_BODY_MIDN, IT_BODY_IVOR
+	};
+	static int weap[]  = {
+		IT_GAXE_STEL, IT_THSW_STEL, IT_AXXE_STEL, IT_SHIE_STEL, IT_SWOR_STEL, 
+		IT_DUAL_STEL, IT_DAGG_STEL, IT_STAF_STEL, IT_SPEA_STEL, IT_CLAW_STEL, 
+		IT_GAXE_GOLD, IT_THSW_GOLD, IT_AXXE_GOLD, IT_SHIE_GOLD, IT_SWOR_GOLD, 
+		IT_DUAL_GOLD, IT_DAGG_GOLD, IT_STAF_GOLD, IT_SPEA_GOLD, IT_CLAW_GOLD, 
+		IT_GAXE_EMER, IT_THSW_EMER, IT_AXXE_EMER, IT_SHIE_EMER, IT_SWOR_EMER, 
+		IT_DUAL_EMER, IT_DAGG_EMER, IT_STAF_EMER, IT_SPEA_EMER, IT_CLAW_EMER, 
+		IT_GAXE_CRYS, IT_THSW_CRYS, IT_AXXE_CRYS, IT_SHIE_CRYS, IT_SWOR_CRYS, 
+		IT_DUAL_CRYS, IT_DAGG_CRYS, IT_STAF_CRYS, IT_SPEA_CRYS, IT_CLAW_CRYS, 
+		IT_GAXE_TITN, IT_THSW_TITN, IT_AXXE_TITN, IT_SHIE_TITN, IT_SWOR_TITN, 
+		IT_DUAL_TITN, IT_DAGG_TITN, IT_STAF_TITN, IT_SPEA_TITN, IT_CLAW_TITN, 
+		IT_GAXE_ADAM, IT_THSW_ADAM, IT_AXXE_ADAM, IT_SHIE_ADAM, IT_SWOR_ADAM, 
+		IT_DUAL_ADAM, IT_DAGG_ADAM, IT_STAF_ADAM, IT_SPEA_ADAM, IT_CLAW_ADAM, 
+		IT_GAXE_DAMA, IT_THSW_DAMA, IT_AXXE_DAMA, IT_SHIE_DAMA, IT_SWOR_DAMA, 
+		IT_DUAL_DAMA, IT_DAGG_DAMA, IT_STAF_DAMA, IT_SPEA_DAMA, IT_CLAW_DAMA
+	};
+	
+	// Helmet
+	in = RANDOM(sizeof(helm) / sizeof(int));
+	in = ch[cn].worn[WN_HEAD] = get_special_item(cn, in, 0, 0, 0);
+	it[in].carried = cn; it[in].season = ch[cn].season;
+	
+	// Body
+	in = RANDOM(sizeof(body) / sizeof(int));
+	in = ch[cn].worn[WN_BODY] = get_special_item(cn, in, 0, 0, 0);
+	it[in].carried = cn; it[in].season = ch[cn].season;
+	
+	// Weapon
+	in = RANDOM(sizeof(weap) / sizeof(int));
+	in = get_special_item(cn, in, 0, 0, 0);
+	if (IS_WPSHIELD(in) || IS_WPDUALSW(in))
+	{
+		ch[cn].worn[WN_LHAND] = in;
+		if (IS_WPSHIELD(in))
+			ch[cn].skill[SK_SHIELD][0]  = v/2;
+		else
+			ch[cn].skill[SK_DUAL][0]    = v/2;
+		ch[cn].skill[SK_HAND][0] -= v/10;
+	}
+	else
+	{
+		ch[cn].worn[WN_RHAND] = in;
+		ch[cn].skill[SK_HAND][0] = 0;
+		if (IS_WPDAGGER(in))
+			ch[cn].skill[SK_DAGGER][0]  = v;
+		else if (IS_WPSTAFF(in))
+			ch[cn].skill[SK_STAFF][0]   = v;
+		else if (IS_WPSPEAR(in))
+		{
+			ch[cn].skill[SK_DAGGER][0]  = v;
+			ch[cn].skill[SK_STAFF][0]   = v;
+		}
+		else if (IS_WPSWORD(in))
+			ch[cn].skill[SK_SWORD][0]   = v;
+		else if (IS_WPAXE(in))
+			ch[cn].skill[SK_AXE][0]     = v;
+		else if (IS_WPTWOHAND(in))
+			ch[cn].skill[SK_TWOHAND][0] = v;
+		else if (IS_WPGAXE(in))
+		{
+			ch[cn].skill[SK_AXE][0]     = v;
+			ch[cn].skill[SK_TWOHAND][0] = v;
+		}
+		else
+			ch[cn].skill[SK_HAND][0]    = v;
+	}
+	it[in].carried = cn; it[in].season = ch[cn].season;
+}
+
 // Generate a new map at given coordinates - tries to grab the start point to return it.
 // Warlord is rank 24
 int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], int mission, int tier, int inc)
@@ -8011,7 +8093,8 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 											if (co && mission==MM_M_FORG)
 											{
 												goal++;
-												// todo: give magic gear
+												forge_magic_gear(co);
+												god_give_char(god_create_item(IT_SM_WHET+RANDOM(4)), co);
 											}
 											if (co && mission==MM_M_MONA && affix==3)
 											{
@@ -8095,7 +8178,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 										co = generate_map_enemy(cc, spawnT, en3, x, y, base+3, 5, tarot);
 									}
 									// Cowardly Enemy ~ of rifts
-									else if (mission==MM_M_RIFT && (art_rng == art_set || art_rng + RANDOM(3)+1 == art_set))
+									else if (mission==MM_M_RIFT && (art_rng == art_set || art_rng+3 == art_set))
 									{
 										co = generate_map_enemy(cc, spawnT, en3, x, y, base+3, 5, tarot);
 										// ~ give portal
@@ -8118,7 +8201,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 										// todo: give scroll
 									}
 									// Extra chests ~ of survival
-									else if (mission==MM_M_SURV && (art_rng == art_set || art_rng + RANDOM(3)+1 == art_set))
+									else if (mission==MM_M_SURV && (art_rng == art_set || art_rng+3 == art_set))
 									{
 										add_map_chest(x, y, mission, goal, rank, tier, ngm);
 									}

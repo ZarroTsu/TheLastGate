@@ -201,7 +201,7 @@ int is_ascroll(int in);
 #define HIS_HER(cn)				(IS_FEMALE(cn) ? "her" : "his")
 #define HIM_HER(cn)				(IS_FEMALE(cn) ? "her" : "him")
 
-#define IS_BOTH_PURP(cn, co)	(IS_PURPLE(cn) && IS_PURPLE(co))
+#define IS_BOTH_PURP(cn, co)	((cn)!=(co) && IS_PURPLE(cn) && IS_PURPLE(co))
 #define IS_OPP_CLAN(cn, co)		((IS_CLANKWAI(cn) && IS_CLANGORN(co)) || (IS_CLANKWAI(co) && IS_CLANGORN(cn)) || IS_BOTH_PURP((cn), (co)))
 #define IS_MY_MASTER(cn, co)	(IS_PLAYER(cn) && IS_COMPANION(co) && CN_OWNER(co)==cn)
 #define IS_MY_RELATIVE(cn, co)	(IS_COMPANION(cn) && IS_COMPANION(co) && CN_OWNER(co)==CN_OWNER(cn))
