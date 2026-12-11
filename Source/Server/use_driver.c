@@ -3916,7 +3916,7 @@ int use_map_shrine(int cn, int in)
 			char_play_sound(cn, ch[cn].sound + 1, -150, 0);
 			do_char_log(cn, 1, "You were strengthened.\n");
 			break;
-		case  3:		// Green - Character bonus
+		case  0:		// Green - Character bonus
 			p = sqrt(rank2points(rank)) * 7 + 7;
 			p -= RANDOM(p/25+1); p += RANDOM(p/25*(tier+1)+1);
 			if (T_OS_TREE(cc, 4)) p += p/5;  // (Cont) Hope

@@ -4023,6 +4023,8 @@ void use_soulstone_contract_reroll(int in)
 
 int use_soulstone_contract(int cn, int in)
 {
+	char buf[50] = {0};
+	
 	if (!in) return 0;
 	
 	if (!it[in].data[0])
@@ -4079,6 +4081,27 @@ int use_soulstone_contract(int cn, int in)
 				it[in].data[1] = RANDOM(MSN_COUNT)+11;
 				break;
 		}
+	}
+	
+	switch (it[in].data[1])
+	{
+		case MM_M_FORG: sprintf(buf, "%s%s", it[in].name, CFL_U_FORG_N); break;
+		case MM_M_MONA: sprintf(buf, "%s%s", it[in].name, CFL_U_MONA_N); break;
+		case MM_M_SURV: sprintf(buf, "%s%s", it[in].name, CFL_U_SURV_N); break;
+		case MM_M_STEA: sprintf(buf, "%s%s", it[in].name, CFL_U_STEA_N); break;
+		case MM_M_ZEAL: sprintf(buf, "%s%s", it[in].name, CFL_U_CURI_N); break;
+		case MM_M_CURI: sprintf(buf, "%s%s", it[in].name, CFL_U_ZEAL_N); break;
+		case MM_M_DEMO: sprintf(buf, "%s%s", it[in].name, CFL_U_DEMO_N); break;
+		case MM_M_RIFT: sprintf(buf, "%s%s", it[in].name, CFL_U_RIFT_N); break;
+		case MM_M_REFL: sprintf(buf, "%s%s", it[in].name, CFL_U_REFL_N); break;
+		case MM_M_ANTI: sprintf(buf, "%s%s", it[in].name, CFL_U_ANTI_N); break;
+		default: break;
+	}
+	
+	if (buf[0])
+	{
+		strncpy(it[in].name, buf, 39);
+		it[in].name[39] = 0;
 	}
 	
 	it[in].sprite[I_I] = MSP_P;

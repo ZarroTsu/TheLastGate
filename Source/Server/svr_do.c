@@ -14004,9 +14004,14 @@ void do_regenerate(int cn)
 					
 					if ((bu[in].power = min((bu[in].data[1]+(SP_DUR_FROSTBITE/2))/SP_DUR_FROSTBITE, 9999)) <= 0)
 					{
-						do_char_log(cn, 1, "You feel the cold leave you, for now.\n");
-						bu[in].used = USE_EMPTY;
-						ch[cn].spell[n] = 0;
+						if (!IS_PLAYER(cn))
+							bu[in].power = 1;
+						else
+						{
+							do_char_log(cn, 1, "You feel the cold leave you, for now.\n");
+							bu[in].used = USE_EMPTY;
+							ch[cn].spell[n] = 0;
+						}
 						do_update_char(cn);
 					}
 					else

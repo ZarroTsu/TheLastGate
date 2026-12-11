@@ -372,8 +372,12 @@ void plr_map_set(int cn)        // set character to map and remove target charac
 			else if (IS_IN_DW(x, y))            step_dw(cn);
 			else if ((n = IS_IN_AQUE(x, y)))    step_oppressed(cn, n);
 			else if (IS_IN_BLIZZ(x, y))         step_blizzard(cn);
+			else if (CONT_NUM(cn)&&CONT_SCEN(cn)==MM_M_SURV) 
+				step_blizzard(cn);
 			//else if ((n = IS_IN_ABYSS(x, y))) step_oppressed(cn, n);
 		}
+		else if (!IS_PLAYER(cn) && has_buff(cn, SK_FROSTBITE))
+			step_blizzard(cn);
 		
 		if ((map[m].flags & MF_TAVERN) && (ch[cn].flags & (CF_PLAYER)))
 		{

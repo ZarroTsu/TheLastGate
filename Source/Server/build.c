@@ -7453,8 +7453,8 @@ void do_mission_log(int cn, int mission, int rank, int tier)
 		case MM_M_MONA: do_char_log(cn, font, MSN_12 " (Rank: %2d)\n", rank); break;
 		case MM_M_SURV: do_char_log(cn, font, MSN_13 " (Rank: %2d)\n", rank); break;
 		case MM_M_STEA: do_char_log(cn, font, MSN_14 " (Rank: %2d)\n", rank); break;
-		case MM_M_CURI: do_char_log(cn, font, MSN_15 " (Rank: %2d)\n", rank); break;
-		case MM_M_ZEAL: do_char_log(cn, font, MSN_16 " (Rank: %2d)\n", rank); break;
+		case MM_M_ZEAL: do_char_log(cn, font, MSN_15 " (Rank: %2d)\n", rank); break;
+		case MM_M_CURI: do_char_log(cn, font, MSN_16 " (Rank: %2d)\n", rank); break;
 		case MM_M_DEMO: do_char_log(cn, font, MSN_17 " (Rank: %2d)\n", rank); break;
 		case MM_M_RIFT: do_char_log(cn, font, MSN_18 " (Rank: %2d)\n", rank); break;
 		case MM_M_REFL: do_char_log(cn, font, MSN_19 " (Rank: %2d)\n", rank); break;
@@ -7529,7 +7529,7 @@ void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int m
 		
 		add_spell(cn, bf);
 	}
-	if (mission==MM_M_MONA && (ch[cn].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, 110, BUF_SPR_POME, 23+tier*17+RANDOM(7+tier*13), SP_DUR_MAPMOD, 0)))
+	if (mission==MM_M_MONA && (ch[cn].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, 110, BUF_SPR_POME, 4+RANDOM(7+tier), SP_DUR_MAPMOD, 0)))
 	{
 		strcpy(bu[bf].name, "* Bonus OSP");
 		bu[bf].data[4] = 1; add_spell(cn, bf);
@@ -7537,7 +7537,7 @@ void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int m
 	// Survival
 	if (mission==MM_M_SURV && !(ch[cn].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, SK_FROSTBITE, BUF_SPR_FROSTB, 1, SP_DUR_MAPMOD, 0)))
 	{
-		strcpy(bu[bf].name, "* Frostbite");
+		strcpy(bu[bf].name, "Frostbite");
 		
 		bu[bf].active  = bu[bf].duration = 1;
 		bu[bf].flags   = BF_PERMASPELL;
@@ -7601,7 +7601,7 @@ void add_player_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int mission, i
 	}
 	if (mission==MM_M_SURV && (bf = make_new_buff(cn, SK_FROSTBITE, BUF_SPR_FROSTB, 1, SP_DUR_MAPMOD, 0)))
 	{
-		strcpy(bu[bf].name, "* Frostbite");
+		strcpy(bu[bf].name, "Frostbite");
 		
 		bu[bf].active  = bu[bf].duration = 1;
 		bu[bf].flags   = BF_PERMASPELL;
@@ -7646,8 +7646,7 @@ int add_map_shrine(int x, int y, int mission, int goal, int rank, int tier, int 
 		{
 			case  1:	it[co].sprite[I_I] = 16812; it[co].data[0] = 1; break;
 			case  2:	it[co].sprite[I_I] = 16813; it[co].data[0] = 2; break;
-			case  3:	it[co].sprite[I_I] = 16814; it[co].data[0] = 3; break;
-			default: break;
+			default:	it[co].sprite[I_I] = 16814; it[co].data[0] = 3; break;
 		}
 		it[co].data[1] = RANDOM(6);
 		it[co].data[2] = rank;
@@ -7785,6 +7784,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 	int art_rng = 0, art_set = 0, shr_rng = 0, shr_set = 0, gem_set = 0;
 	int xch_rng = 0, xch_set = 0, xsh_rng = 0, xsh_set = 0, xen_rng = 0, xen_set = 0, xdv_rng = 0, xdv_set = 0;
 	int gem_rng[3] = {0};
+	char buf[50];
 	
 	switch (mission)
 	{
@@ -8196,11 +8196,11 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									if (co && (mission==MM_M_DFAE || mission==MM_M_DACE || mission==MM_M_SURV)) goal++;
 									if (co) add_monster_flags(cc, co, flags, mission, tier);
 									co = 0;
-									if (mission==MM_M_DACE)	// 2nd boss at portal
+									if ((mission==MM_M_DACE || mission==MM_M_SURV))	// 2nd boss at portal
 									{
 										co = generate_map_enemy(cc, spawnT, RANDOM(NUM_MAP_ENEM)+11, x, y, base+3, 4, tarot);
 									}
-									if (co && (mission==MM_M_DFAE || mission==MM_M_DACE)) goal++;
+									if (co && (mission==MM_M_DFAE || mission==MM_M_DACE || mission==MM_M_SURV)) goal++;
 									if (co) add_monster_flags(cc, co, flags, mission, tier);
 									co = build_item(MM_EXIT, x, y);
 									if (co)
@@ -8282,7 +8282,9 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 										co = generate_map_enemy(cc, spawnT, en3, x, y, base+2, 0, tarot);
 										if (co)
 										{
-											sprintf(ch[co].name, "Rogue %s", ch[co].name);
+											sprintf(buf, "Rogue %s", ch[co].name);
+											strncpy(ch[co].name, buf, 39);
+											ch[co].name[39] = 0;
 											ch[co].flags |= (CF_EXTRACRIT | CF_EXTRAEXP);
 											ch[co].data[CHD_GROUP  ]  += 1;
 											ch[co].data[CHD_GROUP+1]  += 1;
@@ -8295,12 +8297,12 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									if (co && (mission==MM_M_DFAE || mission==MM_M_FORG)) goal++;
 									if (co) add_monster_flags(cc, co, flags, mission, tier);
 									// Artifact
-									if (mission == MM_M_FTAR && art_rng == art_set)
+									if ((mission == MM_M_FTAR || mission==MM_M_STEA) && art_rng == art_set)
 									{
 										build_item(MCT_ARTIFACT, x, y);
 									}
 									// Pentagrams
-									if (mission == MM_M_TAPN && art_rng != art_set)
+									if ((mission == MM_M_TAPN || mission == MM_M_DEMO) && art_rng != art_set)
 									{
 										in2 = build_item(MCT_PENTIGRAM, x, y);
 										if (in2) 

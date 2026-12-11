@@ -746,8 +746,8 @@ void look_contract(int cn, int in, int desc)
 		case MM_M_MONA: do_char_log(cn, font, MSN_CN MSN_12 "\n"); break;
 		case MM_M_SURV: do_char_log(cn, font, MSN_CN MSN_13 "\n"); break;
 		case MM_M_STEA: do_char_log(cn, font, MSN_CN MSN_14 "\n"); break;
-		case MM_M_CURI: do_char_log(cn, font, MSN_CN MSN_15 "\n"); break;
-		case MM_M_ZEAL: do_char_log(cn, font, MSN_CN MSN_16 "\n"); break;
+		case MM_M_ZEAL: do_char_log(cn, font, MSN_CN MSN_15 "\n"); break;
+		case MM_M_CURI: do_char_log(cn, font, MSN_CN MSN_16 "\n"); break;
 		case MM_M_DEMO: do_char_log(cn, font, MSN_CN MSN_17 "\n"); break;
 		case MM_M_RIFT: do_char_log(cn, font, MSN_CN MSN_18 "\n"); break;
 		case MM_M_REFL: do_char_log(cn, font, MSN_CN MSN_19 "\n"); break;
