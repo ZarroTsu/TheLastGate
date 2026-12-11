@@ -3199,7 +3199,7 @@ int use_create_map_nme(int cn, int tier, int in, int base, int tarot, int x, int
 		if (it[in].data[9]==1) r1a++;
 		if (it[in].data[9]==2) r2a++;
 		
-		if (T_OS_TREE(cc, 9)) r1a = r2a = r3a = r1b = r2b = r3b = 3;  // (Cont) Binding
+		if (T_OS_TREE(cn, 9)) r1a = r2a = r3a = r1b = r2b = r3b = 3;  // (Cont) Binding
 		
 		if (it[in].data[9]==3) r3b--;
 		if (it[in].data[9]==4) r2b--;

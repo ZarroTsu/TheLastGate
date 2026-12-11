@@ -4013,8 +4013,6 @@ void use_soulstone_contract_reroll(int in)
 		}
 	}
 	
-	chlog(cn, "Changed flags %2d %2d %2d %2d %2d %2d on contract", fl1[0], fl2[0], fl1[1], fl2[1], fl1[2], fl2[2]);
-	
 	it[in].data[3] = fl1[0];
 	it[in].data[4] = fl2[0];
 	it[in].data[5] = fl1[1];
@@ -4043,7 +4041,7 @@ int use_soulstone_contract(int cn, int in)
 	{
 		switch (RANDOM(4))
 		{
-			case  1
+			case  1:
 			case  2:  // reroll contract
 				use_soulstone_contract_reroll(in);
 				break;
@@ -5457,7 +5455,7 @@ int do_create_mirror_image(int cn, int xx, int yy)
 	ch[co].kindred    &= ~KIN_CLANKWAI;
 	ch[co].kindred    |=  KIN_MONSTER;
 	
-	ch[co].sprite      = ch[cn].sprite
+	ch[co].sprite      = ch[cn].sprite;
 	
 	ch[co].alignment   = -(ch[cn].alignment);
 	

@@ -7466,7 +7466,7 @@ void do_mission_log(int cn, int mission, int rank, int tier)
 
 void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int mission, int tier)
 {
-	int bf;
+	int bf, m;
 	
 	// Undead
 	if (flags[MM_N_ENUN]) { ch[cn].flags |= CF_UNDEAD; ch[cn].data[47] = flags[MM_N_ENUN]*50; }
@@ -7517,7 +7517,7 @@ void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int m
 		ch[cn].gold += do_char_score(cn)*flags[MM_P_ENGL]*RATE_P_ENGL;
 	}
 	// Monarchy
-	if (mission==MM_M_MONA && !(ch[co].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, SK_OPPRESSED2, min(6780, 6761+tier-1), tier, SP_DUR_MAPMOD, 0)))
+	if (mission==MM_M_MONA && !(ch[cn].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, SK_OPPRESSED2, min(6780, 6761+tier-1), tier, SP_DUR_MAPMOD, 0)))
 	{
 		strcpy(bu[bf].name, "* Oppressed");
 		
@@ -7529,13 +7529,13 @@ void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int m
 		
 		add_spell(cn, bf);
 	}
-	if (mission==MM_M_MONA && (ch[co].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, 110, BUF_SPR_POME, 23+tier*17+RANDOM(7+tier*13), SP_DUR_MAPMOD, 0)))
+	if (mission==MM_M_MONA && (ch[cn].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, 110, BUF_SPR_POME, 23+tier*17+RANDOM(7+tier*13), SP_DUR_MAPMOD, 0)))
 	{
 		strcpy(bu[bf].name, "* Bonus OSP");
 		bu[bf].data[4] = 1; add_spell(cn, bf);
 	}
 	// Survival
-	if (mission==MM_M_SURV && !(ch[co].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, SK_FROSTBITE, BUF_SPR_FROSTB, 1, SP_DUR_MAPMOD, 0)))
+	if (mission==MM_M_SURV && !(ch[cn].flags & CF_EXTRACRIT) && (bf = make_new_buff(cn, SK_FROSTBITE, BUF_SPR_FROSTB, 1, SP_DUR_MAPMOD, 0)))
 	{
 		strcpy(bu[bf].name, "* Frostbite");
 		
