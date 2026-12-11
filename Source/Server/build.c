@@ -8269,9 +8269,12 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									// ~ of Zealotry ~ Extra Shrine of Augmentation
 									else if (mission==MM_M_ZEAL && art_rng == art_set)
 									{
-										if (in2 = build_item(CR_AUGM, x, y))
+										if (in2 = build_item(MM_SHRINE, x, y))
+										{
 											it[in2].data[0] = 4;
-										goal++;
+											it[in2].data[6] = ngm;
+											goal++;
+										}
 									}
 									// ~ of Zealotry ~ Extra Rogue Enemies
 									else if (mission==MM_M_ZEAL && art_rng != art_set)

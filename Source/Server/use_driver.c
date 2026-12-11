@@ -3590,9 +3590,127 @@ int get_random_gear_item(int cn)
 	return (catalog[RANDOM(c)]);
 }
 
+/*
+Tier 1. Random equipped gear gets +2 to a random attribute.
+Tier 2. Chosen gear donated to the shrine gets +2 to a random attribute.
+Tier 3. Random equipped gear gets +2 to your highest character attribute.
+Tier 4. Chosen gear donated to the shrine gets +2 to your highest character attribute.
+*/
+int use_augment_item(int cn, int in)
+{
+	int n, m, emp, aug, in2, bonus = 1;
+	int c[13] = {0};
+	char *at_name[5] = {
+		"Braveness",
+		"Willpower",
+		"Intuition",
+		"Agility",
+		"Strength"
+	};
+	
+	if (cn==0) return 0;
+	
+	// Abort if already consumed
+	if (it[in].active)
+	{
+		do_char_log(cn, 0, "The magic of this shrine has already been used.\n");
+		return 0;
+	}
+	if (!it[in].data[0])
+	{
+		do_char_log(cn, 0, "Oops, something's wrong with this one. Let Zarro know.\n");
+		return 0;
+	}
+	if (it[in].data[0] == 2 || it[in].data[0] == 4) // held item gets modified
+	{
+		// Abort if no held item
+		if ((in2 = ch[cn].citem) == 0)
+		{
+			do_char_log(cn, 0, "To use this shrine, hold an equipable item under your mouse cursor.\n");
+			return 0;
+		}
+		// Abort if unequipable
+		if (!it[in2].placement)
+		{
+			do_char_log(cn, 0, "This item cannot be equipped!\n");
+			do_char_log(cn, 0, "To use this shrine, hold an equipable item under your mouse cursor.\n");
+			return 0;
+		}
+		// Abort if already augmented
+		if (it[in2].flags & IF_AUGMENTED)
+		{
+			do_char_log(cn, 0, "This item has already been augmented!\n");
+			return 0;
+		}
+	}
+	else // random item gets modified
+	{
+		m = 0;
+		for (n=0;n<13;n++)
+		{
+			if (!ch[cn].worn[n])
+			{
+				emp++;
+				continue;
+			}
+			if (it[ch[cn].worn[n]].flags & IF_AUGMENTED)
+			{
+				aug++;
+				continue;
+			}
+			c[m] = ch[cn].worn[n];
+			m++;
+		}
+		if (m == 0)
+		{
+			if (emp && aug)
+			{
+				do_char_log(cn, 0, "To use this shrine, you must have something equipped and not yet augmented.\n");
+				return 0;
+			}
+			if (aug)
+			{
+				do_char_log(cn, 0, "To use this shrine, you must have something equipped which hasn't been augmented.\n");
+				return 0;
+			}
+			do_char_log(cn, 0, "To use this shrine, you must have something equipped.\n");
+			return 0;
+		}
+		m = RANDOM(m);
+		in2 = c[m];
+	}
+	
+	if (IS_TWOHAND(in2)) bonus = 2;
+	
+	if (it[in].data[0] < 3)
+	{
+		n = RANDOM(5);
+	}
+	else
+	{
+		n = 0;
+		for (m=0;m<5;m++)
+		{
+			if (get_attrib_score(cn, m) >  get_attrib_score(cn, n)) n = m;
+			if (get_attrib_score(cn, m) == get_attrib_score(cn, n)) n = (RANDOM(2)?n:m);
+		}
+	}
+	
+	it[in2].attrib[n][I_P] += 2 * bonus;
+	
+	do_char_log(cn, 7, "Your %s has been augmented with %s.\n", it[in2].name, at_name[n]);
+	it[in2].flags |= IF_AUGMENTED;
+	
+	it[in].data[1]--;
+	
+	if (it[in].data[1]>0) return 0;
+	
+	return 1;
+}
+
 int use_map_shrine(int cn, int in)
 {
-	// data 0 = type		1=Red	2=Blue	3=Green
+	// data 0 = type		1=Red	2=Blue	3=Green	4=Augment
 	// data 1 = effect
 	int cc, inc, inr, buff=0, p=0, temp=0, rank, tier, n, m=0, v, c=0, panic=0, maploc, boosted=0;
 	int catalog[70] = {0};
@@ -3798,7 +3916,7 @@ int use_map_shrine(int cn, int in)
 			char_play_sound(cn, ch[cn].sound + 1, -150, 0);
 			do_char_log(cn, 1, "You were strengthened.\n");
 			break;
-		default:		// Green - Character bonus
+		case  3:		// Green - Character bonus
 			p = sqrt(rank2points(rank)) * 7 + 7;
 			p -= RANDOM(p/25+1); p += RANDOM(p/25*(tier+1)+1);
 			if (T_OS_TREE(cc, 4)) p += p/5;  // (Cont) Hope
@@ -3843,6 +3961,9 @@ int use_map_shrine(int cn, int in)
 			}
 			do_update_char(cn);
 			do_check_new_level(cn, 1);
+			break;
+		default:		// Augmentation
+			if (!use_augment_item(cn, in)) return 0;
 			break;
 	}
 	
@@ -3957,123 +4078,6 @@ int use_map_portal(int cn, int in)
 	return 1;
 }
 
-/*
-Tier 1. Random equipped gear gets +2 to a random attribute.
-Tier 2. Chosen gear donated to the shrine gets +2 to a random attribute.
-Tier 3. Random equipped gear gets +2 to your highest character attribute.
-Tier 4. Chosen gear donated to the shrine gets +2 to your highest character attribute.
-*/
-int use_augment_item(int cn, int in)
-{
-	int n, m, emp, aug, in2, bonus = 1;
-	int c[13] = {0};
-	char *at_name[5] = {
-		"Braveness",
-		"Willpower",
-		"Intuition",
-		"Agility",
-		"Strength"
-	};
-	
-	if (cn==0) return 0;
-	
-	// Abort if already consumed
-	if (it[in].active)
-	{
-		do_char_log(cn, 0, "The magic of this shrine has already been used.\n");
-		return 0;
-	}
-	if (!it[in].data[0])
-	{
-		do_char_log(cn, 0, "Oops, something's wrong with this one. Let Zarro know.\n");
-		return 0;
-	}
-	if (it[in].data[0] == 2 || it[in].data[0] == 4) // held item gets modified
-	{
-		// Abort if no held item
-		if ((in2 = ch[cn].citem) == 0)
-		{
-			do_char_log(cn, 0, "To use this shrine, hold an equipable item under your mouse cursor.\n");
-			return 0;
-		}
-		// Abort if unequipable
-		if (!it[in2].placement)
-		{
-			do_char_log(cn, 0, "This item cannot be equipped!\n");
-			do_char_log(cn, 0, "To use this shrine, hold an equipable item under your mouse cursor.\n");
-			return 0;
-		}
-		// Abort if already augmented
-		if (it[in2].flags & IF_AUGMENTED)
-		{
-			do_char_log(cn, 0, "This item has already been augmented!\n");
-			return 0;
-		}
-	}
-	else // random item gets modified
-	{
-		m = 0;
-		for (n=0;n<13;n++)
-		{
-			if (!ch[cn].worn[n])
-			{
-				emp++;
-				continue;
-			}
-			if (it[ch[cn].worn[n]].flags & IF_AUGMENTED)
-			{
-				aug++;
-				continue;
-			}
-			c[m] = ch[cn].worn[n];
-			m++;
-		}
-		if (m == 0)
-		{
-			if (emp && aug)
-			{
-				do_char_log(cn, 0, "To use this shrine, you must have something equipped and not yet augmented.\n");
-				return 0;
-			}
-			if (aug)
-			{
-				do_char_log(cn, 0, "To use this shrine, you must have something equipped which hasn't been augmented.\n");
-				return 0;
-			}
-			do_char_log(cn, 0, "To use this shrine, you must have something equipped.\n");
-			return 0;
-		}
-		m = RANDOM(m);
-		in2 = c[m];
-	}
-	
-	if (IS_TWOHAND(in2)) bonus = 2;
-	
-	if (it[in].data[0] < 3)
-	{
-		n = RANDOM(5);
-	}
-	else
-	{
-		n = 0;
-		for (m=0;m<5;m++)
-		{
-			if (get_attrib_score(cn, m) >  get_attrib_score(cn, n)) n = m;
-			if (get_attrib_score(cn, m) == get_attrib_score(cn, n)) n = (RANDOM(2)?n:m);
-		}
-	}
-	
-	it[in2].attrib[n][I_P] += 2 * bonus;
-	
-	do_char_log(cn, 7, "Your %s has been augmented with %s.\n", it[in2].name, at_name[n]);
-	it[in2].flags |= IF_AUGMENTED;
-	
-	it[in].data[1]--;
-	
-	if (it[in].data[1]>0) return 0;
-	
-	return 1;
-}
 
 int use_pandium_shrine(int cn, int in)
 {
