@@ -3975,6 +3975,54 @@ int use_soulstone_mod_reservation(int cn, int in)
 	return 1;
 }
 
+void use_soulstone_contract_reroll(int in)
+{
+	int tier = 1+RANDOM(3), panic;
+	int fl1[3] = { 0, 0, 0 };
+	int fl2[3] = { 0, 0, 0 };
+	
+	if (!it[in].data[1]) it[in].data[1] = RANDOM(MSN_COUNT)+1;
+	it[in].data[2] = tier;
+	
+	if (tier)
+	{
+		fl1[0] = RANDOM(NUM_MAP_POS)+1;
+		fl2[0] = RANDOM(NUM_MAP_NEG)+1;
+		if (tier >= 2)
+		{
+			panic = 0;
+			while (panic < 99)
+			{
+				fl1[1] = RANDOM(NUM_MAP_POS)+1;
+				fl2[1] = RANDOM(NUM_MAP_NEG)+1;
+				if (fl1[0] == fl1[1] || fl2[0] == fl2[1]) panic++;
+				else break;
+			}
+		}
+		if (tier >= 3)
+		{
+			panic = 0;
+			while (panic < 99)
+			{
+				fl1[2] = RANDOM(NUM_MAP_POS)+1;
+				fl2[2] = RANDOM(NUM_MAP_NEG)+1;
+				if (fl1[0] == fl1[2] || fl2[0] == fl2[2] || 
+					fl1[1] == fl1[2] || fl2[1] == fl2[2]) panic++;
+				else break;
+			}
+		}
+	}
+	
+	chlog(cn, "Changed flags %2d %2d %2d %2d %2d %2d on contract", fl1[0], fl2[0], fl1[1], fl2[1], fl1[2], fl2[2]);
+	
+	it[in].data[3] = fl1[0];
+	it[in].data[4] = fl2[0];
+	it[in].data[5] = fl1[1];
+	it[in].data[6] = fl2[1];
+	it[in].data[7] = fl1[2];
+	it[in].data[8] = fl2[2];
+}
+
 int use_soulstone_contract(int cn, int in)
 {
 	if (!in) return 0;
@@ -3991,10 +4039,26 @@ int use_soulstone_contract(int cn, int in)
 		return 0;
 	}
 	
-	if (T_OS_TREE(it[in].data[0], 9))
+	if (it[in].data[2] == 0)
 	{
 		switch (RANDOM(4))
 		{
+			case  1
+			case  2:  // reroll contract
+				use_soulstone_contract_reroll(in);
+				break;
+			default:  // Give special mission
+				it[in].data[1] = RANDOM(MSN_COUNT)+11;
+				break;
+		}
+	}
+	else if (T_OS_TREE(it[in].data[0], 9))
+	{
+		switch (RANDOM(4))
+		{
+			case  1:  // reroll contract
+				use_soulstone_contract_reroll(in);
+				break;
 			case  2:  // negative mod rank decrease
 				it[in].data[9] = 3+RANDOM(2);
 				break;
@@ -4007,11 +4071,11 @@ int use_soulstone_contract(int cn, int in)
 	{
 		switch (RANDOM(4))
 		{
-			case  1:  // positive mod rank increase
-				it[in].data[9] = 1+RANDOM(2);
+			case  1:  // reroll contract
+				use_soulstone_contract_reroll(in);
 				break;
-			case  2:  // negative mod rank decrease
-				it[in].data[9] = 3+RANDOM(2);
+			case  2:  // positive mod rank increase / negative mod rank decrease
+				it[in].data[9] = 1+RANDOM(4);
 				break;
 			default:  // Give special mission
 				it[in].data[1] = RANDOM(MSN_COUNT)+11;
