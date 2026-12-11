@@ -5334,15 +5334,13 @@ void spawn_pandium_rewards(int cn, int fl, int x, int y)
 	else if (fl == 15 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = 2307; // Heavensplitter
 	else if (fl ==  0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = 0;    // You get nothing. You lose. Good day, sir.
 	//
-	else if (prime_floor(fl) && (in = build_item(CR_AUGM, x, y))) it[in].data[0] = 4; // Augment Shrine
-	//
-	else if (fl%13==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = IT_SPOT;                 // Spot
-	else if (fl%11==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = IT_POP_SSPEL+RANDOM(7);  // Skua scroll
-	else if (fl% 7==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = IT_GPOT;                 // Gpot
-	else if (fl% 5==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = IT_OS_BRV+RANDOM(5);     // Greater attribute scroll
-	else if (fl% 3==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = 2923;                    // Exp Scroll 250,000
-	else if (fl% 2==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = IT_POT_D_HP+RANDOM(3)*6; // Divine potion
-	else if ((in = build_item(CR_ITEM, x, y)))             it[in].data[0] = IT_OS_SK;                // Greater skill scroll
+	else if (fl%13==0 && (in = build_item(CR_AUGM, x, y))) it[in].data[0] = 4;                         // Augment Shrine
+	else if (fl%11==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = IT_POP_SSPEL+RANDOM(7);    // Skua scroll
+	else if (fl% 7==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = RANDOM(2)?IT_SPOT:IT_GPOT; // Gpot/Spot
+	else if (fl% 5==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = IT_OS_BRV+RANDOM(5);       // Greater attribute scroll
+	else if (fl% 3==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = 2923;                      // Exp Scroll 250,000
+	else if (fl% 2==0 && (in = build_item(CR_ITEM, x, y))) it[in].data[0] = IT_POT_D_HP+RANDOM(3)*6;   // Divine potion
+	else if ((in = build_item(CR_ITEM, x, y)))             it[in].data[0] = IT_OS_SK;                  // Greater skill scroll
 	
 	xlog("Spawned Pandium Rewards for %s with floor value of %d", ch[cn].name, fl);
 }
