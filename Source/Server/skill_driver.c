@@ -4644,6 +4644,7 @@ void remove_all_spells(int cn, int flag) // Card turn-ins & Lycan Shifting
 			if (bu[in].temp == 641)                       continue; // Infrared 4
 			if (bu[in].temp == 205)                       continue; // Coconut
 			if (bu[in].temp == 206)                       continue; // Heatstroke
+			if (bu[in].temp == SK_FROSTBITE)              continue; // Frostbite
 			if (bu[in].temp == 215)                       continue; // Vantablack
 			if (bu[in].temp == SK_SANGUINE)               continue; // Sanguine
 			if (bu[in].temp == SK_DWLIGHT)                continue; // Darklight
