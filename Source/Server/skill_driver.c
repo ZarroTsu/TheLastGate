@@ -5769,7 +5769,7 @@ int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 		if (aggravate)
 			spell_aggravate(cn, co, hitpower, 0);
 		else if (tmp)
-			spell_bleed(cn, co, tmp*2);
+			spell_bleed(cn, co, tmp);
 	}
 	
 	try_hit_debuff(cn, co, HIT_DEBUFF_LARGE);

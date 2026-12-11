@@ -791,9 +791,9 @@ struct sk_tree sk_corrupt[NUM_CORR]={
 	{ "Courage",                       "(+25%%) reduced damage taken from enemy ",
 	  6690,                            "Thorns." },
 	//"         '         '         ", "         '         '         '         '      "
-	{ "Ambidexterity",                 "(+10%%) of total Weapon Value is granted as ",
+	{ "Ambidexterity",                 "(+5%%) of total Weapon Value is granted as ",
 	  6664,                            "additional Cooldown Rate." },
-	{ "Razor Shell",                   "(+10%%) of total Armor Value is granted as ",
+	{ "Razor Shell",                   "(+5%%) of total Armor Value is granted as ",
 	  6618,                            "additional Thorns." },
 	{ "Redemption",                    "(+15%%) of total Weapon and Armor Value is ",
 	  6609,                            "granted to your companions." },

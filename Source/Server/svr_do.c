@@ -12361,7 +12361,7 @@ void really_update_char(int cn)
 	
 	if (do_get_iflag(cn, SF_STRENGTH))    // [Taro] Strength
 	{
-		spd_cast = less(base_spd + spd_cast, 10, 1);
+		spd_cast = less(base_spd + spd_cast, 10, 1) - base_spd;
 		
 		if (T_SUMM_SK(cn,  4))  // (Summ) Strategist
 			spd_attack = less(base_spd + spd_attack, 10, 1) - base_spd;
@@ -12652,7 +12652,7 @@ void really_update_char(int cn)
 	// Flat bonuses
 	{
 		spell_cool += attrib_ex[AT_INT]/6 * 5/(5+hardmode);  // Implicit attribute bonus
-		spell_cool += weapon * (TC_SK(cn,115) * 10) / 100;   // (Corr) Ambidexterity
+		spell_cool += weapon * (TC_SK(cn,115) * 5) / 100;    // (Corr) Ambidexterity
 	}
 	
 	// Additive bonuses
@@ -12692,7 +12692,7 @@ void really_update_char(int cn)
 	
 	// Flat Bonus
 	{
-		gethit += armor * (TC_SK(cn,116) * 10) / 100;    // (Corr) Razor Shell
+		gethit += armor * (TC_SK(cn,116) * 5) / 100;    // (Corr) Razor Shell
 	}
 	
 	// "Increased" and "Decreased" Thorns
