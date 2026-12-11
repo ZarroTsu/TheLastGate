@@ -662,11 +662,9 @@ int god_stack_items(int in, int in2)
 int god_give_char(int in, int cn)
 {
 	int n, in2, tmp;
-
-	if (!IS_SANEITEM(in) || !IS_LIVINGCHAR(cn))
-	{
-		return 0;
-	}
+	
+	if (!IS_SANEITEM(in) || !IS_SANECHAR(cn)) return 0;
+	
 	if (IS_PLAYER(cn) && !(ch[cn].flags & CF_BODY))
 	{
 		if (SEASON_CHECK(cn, in))
@@ -688,33 +686,25 @@ int god_give_char(int in, int cn)
 			}
 		}
 	}
-	for (n = 0; n<MAXITEMS; n++)
-	{
-		// Find an empty inventory slot
-		if (!ch[cn].item[n])
-		{
-			break;
-		}
-	}
+	
+	for (n = 0; n<MAXITEMS; n++) if (!ch[cn].item[n]) break;  // Find an empty inventory slot
 	if (n==MAXITEMS)
 	{
-		if (ch[cn].citem)
-		{
-			return 0;
-		}
+		if (ch[cn].citem) return 0;
 		ch[cn].citem = in;
 	}
 	else
 	{
 		ch[cn].item[n] = in;
 	}
-
+	
 	it[in].x = 0;
 	it[in].y = 0;
 	it[in].carried = cn;
 	it[in].season = ch[cn].season;
-
+	
 	do_update_char(cn);
+	
 	return 1;
 }
 

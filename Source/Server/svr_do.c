@@ -9017,13 +9017,18 @@ void do_char_killed(int cn, int co, int pentsolve)
 		//
 		for (n = 0; n<13; n++)
 		{
-			if (!(in = ch[co].worn[n]))
+			if (!(in = ch[co].worn[n])) continue;
+			
+			if ((it[in].flags & IF_DESTROYME))		// Skip special items
 			{
-				continue;
+				ch[co].worn[n] = 0;
+				it[in].used = USE_EMPTY;
 			}
+			
 			if (n == WN_CHARM || n == WN_CHARM2)	// Skip tarot card
 			{
 				ch[co].worn[n] = 0;
+				it[in].used = USE_EMPTY;
 			}
 		}
 		//

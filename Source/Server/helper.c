@@ -1172,7 +1172,7 @@ int get_best_armor(int cn, int v)
 	return in;
 }
 
-int get_casino_potion()
+int get_casino_potion(void)
 {	
 	static int item[] = {
 		IT_POT_M_HP, IT_POT_N_HP, IT_POT_G_HP, IT_POT_H_HP, IT_POT_S_HP, IT_POT_C_HP, IT_POT_L_HP, IT_POT_D_HP,
@@ -1188,7 +1188,7 @@ int get_casino_potion()
 	return item[RANDOM(sizeof( item) / sizeof(int))];
 }
 
-int get_casino_scroll()
+int get_casino_scroll(void)
 {
 	static int item[] = {
 		IT_POP_SPELL, IT_POP_SPELL+1, IT_POP_SPELL+2, IT_POP_SPELL+3, IT_POP_SPELL+4, IT_POP_SPELL+5, IT_POP_SPELL+6,
@@ -1225,7 +1225,7 @@ int get_casino_scroll()
 	return item[RANDOM(sizeof( item) / sizeof(int))];
 }
 
-int get_casino_tarot()
+int get_casino_tarot(void)
 {
 	static int item[] = {
 		IT_CH_FOOL, IT_CH_MAGI, IT_CH_PREIST, IT_CH_EMPRESS, IT_CH_EMPEROR, 
@@ -1240,7 +1240,7 @@ int get_casino_tarot()
 	return item[RANDOM(sizeof( item) / sizeof(int))];
 }
 
-int get_casino_ring()
+int get_casino_ring(void)
 {
 	static int item[] = {
 		IT_SILV_RING, 
@@ -3975,12 +3975,9 @@ int use_soulstone_mod_reservation(int cn, int in)
 	return 1;
 }
 
-int use_soulstone_contract(int cn, int in, int in2)
+int use_soulstone_contract(int cn, int in)
 {
-	int v = 0;
-	
-	if (!in)  return 0;
-	if (!in2) return 0;
+	if (!in) return 0;
 	
 	if (!it[in].data[0])
 	{
@@ -3994,19 +3991,44 @@ int use_soulstone_contract(int cn, int in, int in2)
 		return 0;
 	}
 	
-	// idk
+	if (T_OS_TREE(it[in].data[0], 9))
+	{
+		switch (RANDOM(4))
+		{
+			case  2:  // negative mod rank decrease
+				it[in].data[9] = 3+RANDOM(2);
+				break;
+			default:  // Give special mission
+				it[in].data[1] = RANDOM(MSN_COUNT)+11;
+				break;
+		}
+	}
+	else
+	{
+		switch (RANDOM(4))
+		{
+			case  1:  // positive mod rank increase
+				it[in].data[9] = 1+RANDOM(2);
+				break;
+			case  2:  // negative mod rank decrease
+				it[in].data[9] = 3+RANDOM(2);
+				break;
+			default:  // Give special mission
+				it[in].data[1] = RANDOM(MSN_COUNT)+11;
+				break;
+		}
+	}
 	
 	it[in].sprite[I_I] = MSP_P;
 	it[in].flags |= IF_UPDATE;
 	
-	use_consume_item(cn, in2, 1);
 	do_char_log(cn, 3, "The contract was transformed by the soulstone.\n");
+	
+	return 1;
 }
 
 int use_soulstone_special(int cn, int in)
 {
-	int in2;
-	
 	switch (it[in].temp)
 	{
 		// Flask
@@ -4116,6 +4138,12 @@ int use_soulstone_special(int cn, int in)
 		case IT_RI_ROPS: case IT_RI_ROTD: case IT_TORCH:
 			if (use_soulstone_mod_reservation(cn, in)) return 1;
 			break;
+		
+		// Contracts
+		case MCT_CONTRACT:
+			if (use_soulstone_contract(cn, in)) return 1;
+			break;
+		
 		//
 		default: break;
 	}
@@ -4229,7 +4257,7 @@ int start_contract(int cn, int in)
 	unsigned long long prof;
 	int cc, rank, tier, mission, fl, bonus=0;
 	int flags[NUM_MAP_POS+NUM_MAP_NEG] = {0};
-	int r1=1, r2=2, r3=3;
+	int r1a=1, r2a=2, r3a=3, r1b=1, r2b=2, r3b=3;
 	
 	if (cn==0 || !(in && it[in].temp==MCT_CONTRACT))
 	{
@@ -4242,7 +4270,7 @@ int start_contract(int cn, int in)
 		return 0;
 	}
 	
-	cc		= it[in].data[0];
+	cc = it[in].data[0];
 	
 	if (T_OS_TREE(cc, 2)) bonus++;  // (Cont) Challenge
 	if (T_OS_TREE(cc, 8)) bonus++;  // (Cont) Hubris
@@ -4251,14 +4279,20 @@ int start_contract(int cn, int in)
 	tier    = it[in].data[2];
 	rank    = getrank(cn) + tier + bonus;
 	
-	if (T_OS_TREE(cc, 9)) r1 = r2 = r3 = 3;  // (Cont) Binding
+	if (it[in].data[9]==1) r1a++;
+	if (it[in].data[9]==2) r2a++;
 	
-	if ((fl = it[in].data[3]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r1;
-	if ((fl = it[in].data[5]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r2;
-	if ((fl = it[in].data[7]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r3;
-	if ((fl = it[in].data[4]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r1;
-	if ((fl = it[in].data[6]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r2;
-	if ((fl = it[in].data[8]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r3;
+	if (T_OS_TREE(cc, 9)) r1a = r2a = r3a = r1b = r2b = r3b = 3;  // (Cont) Binding
+	
+	if (it[in].data[9]==3) r3b--;
+	if (it[in].data[9]==4) r2b--;
+	
+	if ((fl = it[in].data[3]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r1a;
+	if ((fl = it[in].data[5]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r2a;
+	if ((fl = it[in].data[7]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r3a;
+	if ((fl = it[in].data[4]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r1b;
+	if ((fl = it[in].data[6]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r2b;
+	if ((fl = it[in].data[8]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r3b;
 	
 	return build_new_map(cn, cc, rank, flags, mission, tier, in);
 }
@@ -5254,6 +5288,139 @@ int generate_map_enemy(int cn, int temp, int kin, int xx, int yy, int base, int 
 	return co;
 }
 
+// copy player stat bonuses on a given item (in) to the target item (in2)
+void do_copy_item_specs(int in, int in2, int destroy)
+{
+	int n;
+	
+	for (n = 0; n<5; n++)
+		it[in2].attrib[n][I_P] = it[in].attrib[n][I_P];
+	for (n = 0; n<50; n++)
+		it[in2].skill[n][I_P]  = it[in].skill[n][I_P];
+	
+	it[in2].hp[I_P]            = it[in].hp[I_P];
+	it[in2].end[I_P]           = it[in].end[I_P];
+	it[in2].mana[I_P]          = it[in].mana[I_P];
+	it[in2].weapon[I_P]        = it[in].weapon[I_P];
+	it[in2].armor[I_P]         = it[in].armor[I_P];
+	it[in2].spell_pow[I_P]     = it[in].spell_pow[I_P];
+	it[in2].top_damage[I_P]    = it[in].top_damage[I_P];
+	it[in2].to_hit[I_P]        = it[in].to_hit[I_P];
+	it[in2].to_parry[I_P]      = it[in].to_parry[I_P];
+	it[in2].gethit_dam[I_P]    = it[in].gethit_dam[I_P];
+	it[in2].speed[I_P]         = it[in].speed[I_P];
+	it[in2].move_speed[I_P]    = it[in].move_speed[I_P];
+	it[in2].atk_speed[I_P]     = it[in].atk_speed[I_P];
+	it[in2].cast_speed[I_P]    = it[in].cast_speed[I_P];
+	it[in2].spell_mod[I_P]     = it[in].spell_mod[I_P];
+	it[in2].spell_apt[I_P]     = it[in].spell_apt[I_P];
+	it[in2].cool_bonus[I_P]    = it[in].cool_bonus[I_P];
+	it[in2].aoe_bonus[I_P]     = it[in].aoe_bonus[I_P];
+	it[in2].base_crit[I_P]     = it[in].base_crit[I_P];
+	it[in2].crit_chance[I_P]   = it[in].crit_chance[I_P];
+	it[in2].crit_multi[I_P]    = it[in].crit_multi[I_P];
+	it[in2].dmg_bonus[I_P]     = it[in].dmg_bonus[I_P];
+	it[in2].dmg_reduction[I_P] = it[in].dmg_reduction[I_P];
+	it[in2].light[I_P]         = it[in].light[I_P];
+	
+	it[in2].enchantment        = it[in].enchantment;
+	it[in2].corruption         = it[in].corruption;
+	it[in2].season             = it[in].season;
+	it[in2].orig_temp          = it[in].orig_temp;
+	
+	for (n = 0; n<10; n++)
+		it[in2].data[n]        = it[in].data[n];
+	
+	it[in2].flags              = it[in].flags;
+	
+	if (destroy)
+		it[in2].flags         |= IF_DESTROYME;
+	
+	it[in2].flags |= IF_UPDATE;
+}
+
+// create a copy of the target character (cn)
+int do_create_mirror_image(int cn, int xx, int yy)
+{
+	int in, n, tmp = ch[cn].temp, co;
+	
+	co = god_create_char(tmp?tmp:1, 0);
+	
+	if (!co)
+	{
+		xlog("create char failed in do_create_mirror_image()");
+		return 0;
+	}
+	if (!god_drop_char_fuzzy(co, xx, yy))
+	{
+		xlog("drop char failed in do_create_mirror_image()");
+		god_destroy_items(co);
+		ch[co].used = USE_EMPTY;
+		return 0;
+	}
+	
+	for (n = 0; n<5; n++)
+	{
+		ch[co].attrib[n][0] = ch[cn].attrib[n][0];
+		ch[co].attrib[n][1] = ch[cn].attrib[n][0];
+		ch[co].attrib[n][2] = ch[cn].attrib[n][0];
+		ch[co].attrib[n][3] = ch[cn].attrib[n][0];
+	}
+	for (n = 0; n<MAXSKILL; n++)
+	{
+		ch[co].skill[n][0] = ch[cn].skill[n][0];
+		ch[co].skill[n][1] = ch[cn].skill[n][1];
+		ch[co].skill[n][2] = ch[cn].skill[n][2];
+		ch[co].skill[n][3] = ch[cn].skill[n][3];
+	}
+	
+	for (n = 0; n<13; n++) if ((tmp = ch[co].worn[n]) && (in = god_create_item(it[tmp].temp)))
+	{
+		do_copy_item_specs(tmp, in, 1);
+		
+		it[in].carried = co;
+		ch[co].worn[n] = in;
+	}
+	
+	ch[co].tree_points = ch[cn].tree_points;
+	ch[co].points_tot  = ch[cn].points_tot;
+	ch[co].kindred     = ch[cn].kindred;
+	
+	ch[co].kindred    &= ~KIN_CLANGORN;
+	ch[co].kindred    &= ~KIN_CLANKWAI;
+	ch[co].kindred    |=  KIN_MONSTER;
+	
+	ch[co].sprite      = ch[cn].sprite
+	
+	ch[co].alignment   = -(ch[cn].alignment);
+	
+	ch[co].data[CHD_GROUP  ] = 666;
+	ch[co].data[CHD_GROUP+1] = 666;
+	ch[co].data[CHD_GROUP+2] = 1;
+	
+	sprintf(ch[co].name,        "%s?", ch[cn].name);
+	sprintf(ch[co].reference,   "the mirror image");
+	sprintf(ch[co].description, "A familiar person stands before you, but something seems quite wrong with them.");
+	
+	ch[co].flags |= CF_EXTRACRIT | CF_EXTRAEXP;
+	
+	ch[co].data[48] = 100;
+	ch[co].data[62] = 1;
+	ch[co].data[71] = -10;
+	
+	strcpy(ch[co].text[0], "Ah, %s... Such a shame. Such a damn shame.");
+	strcpy(ch[co].text[1], "Only one of us may survive, %s!");
+	strcpy(ch[co].text[3], "Ah... %s... Is this all there ever was...?");
+	
+	ch[co].gold        = 0;
+	ch[co].a_hp        = 9999999;
+	ch[co].a_end       = 999999;
+	ch[co].a_mana      = 999999;
+	
+	do_update_char(co);
+	
+	return co;
+}
 
 int load_mod(void)
 {

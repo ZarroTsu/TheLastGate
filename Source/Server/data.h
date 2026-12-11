@@ -427,8 +427,11 @@ extern unsigned int mapmarker;
 #define PCD_SHADOWCOPY		95
 
 // Monster-only values (MCD_)
+#define MCD_PROTECT			59
+#define MCD_WALKTIME		60
 #define MCD_DESTTIMER		64
 #define MCD_TALKATIVE		71
+#define MCD_WALKDIST		73
 #define MCD_ENEMY1ST		80
 #define MCD_ENEMYZZZ		91
 
@@ -1020,7 +1023,7 @@ __attribute__ ((packed));
 #define IF_MAGIC         (1ull<<24)     // is magical
 #define IF_MISC          (1ull<<25)     // is neither weapon nor armor nor magical
 #define IF_REACTIVATE    (1ull<<26)     // reactive item whenever it expires
-//#define IF_PERMSPELL     (1ull<<27)     // 
+#define IF_DESTROYME     (1ull<<27)     // destroy the item on drop
 #define IF_UNIQUE        (1ull<<28)     // unique item
 #define IF_DONATE        (1ull<<29)     // auto-donate this item
 #define IF_LABYDESTROY   (1ull<<30)     // destroy when leaving labyrinth

@@ -3187,7 +3187,7 @@ int use_map_artifact(int cn, int in)
 int use_create_map_nme(int cn, int tier, int in, int base, int tarot, int x, int y, int affix)
 {
 	int spawnT = 350, co, bf, fl, flags[NUM_MAP_POS+NUM_MAP_NEG] = {0};
-	int r1=1, r2=2, r3=3;
+	int r1a=1, r2a=2, r3a=3, r1b=1, r2b=2, r3b=3;
 	
 	if (IS_SANEITEM(in) && it[in].data[1] == MM_M_DEMO) base += RANDOM(9);
 	
@@ -3196,13 +3196,20 @@ int use_create_map_nme(int cn, int tier, int in, int base, int tarot, int x, int
 	
 	if (IS_SANEITEM(in))
 	{
-		if (T_OS_TREE(cn, 9)) r1 = r2 = r3 = 3;  // (Cont) Binding
-		if ((fl = it[in].data[3]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r1;
-		if ((fl = it[in].data[5]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r2;
-		if ((fl = it[in].data[7]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r3;
-		if ((fl = it[in].data[4]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r1;
-		if ((fl = it[in].data[6]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r2;
-		if ((fl = it[in].data[8]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r3;
+		if (it[in].data[9]==1) r1a++;
+		if (it[in].data[9]==2) r2a++;
+		
+		if (T_OS_TREE(cc, 9)) r1a = r2a = r3a = r1b = r2b = r3b = 3;  // (Cont) Binding
+		
+		if (it[in].data[9]==3) r3b--;
+		if (it[in].data[9]==4) r2b--;
+		
+		if ((fl = it[in].data[3]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r1a;
+		if ((fl = it[in].data[5]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r2a;
+		if ((fl = it[in].data[7]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r3a;
+		if ((fl = it[in].data[4]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r1b;
+		if ((fl = it[in].data[6]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r2b;
+		if ((fl = it[in].data[8]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r3b;
 	}
 	
 	add_monster_flags(cn, co, flags, IS_SANEITEM(in)?it[in].data[1]:1, IS_SANEITEM(in)?it[in].data[2]:1);
@@ -3271,7 +3278,7 @@ int use_map_pentigram(int cn, int in)
 int use_map_chest(int cn, int in)
 {
 	// data 0 = rank
-	int in2, n, rank, tier;
+	int in2, n, rank, tier, miss, bonus=1;
 	
 	if (cn==0)         return 0;
 	if (it[in].active) return 0;
@@ -3287,8 +3294,104 @@ int use_map_chest(int cn, int in)
 	
 	rank = it[in].data[0];
 	tier = it[in].data[1];
+	miss = it[in].data[4];
 	
-	if (rank <= 8) 			// Sergeants
+	if (miss == MM_M_CURI)			// ~ of Curios
+	{
+		int cc = god_create_char(1, 0);
+		
+		if (!god_drop_char_fuzzy(cc, 20, 10))
+		{
+			ch[cc].used = USE_EMPTY;
+			do_char_log(cn, 0, "Nothing happened.\n");
+			return 0;
+		}
+		
+		sprintf(ch[cc].name, "Curio");
+		ch[cc].gcm = 9;
+		ch[cc].data[49] = in;
+		ch[cc].data[64] = globs->ticker + TICKS * 60 * 30;
+		ch[cc].season = ch[cn].season;
+		
+		for (n = 0; n<3; n++)
+		{
+			switch (RANDOM(20))
+			{
+				case  1: 
+				case  2: in2 = get_best_worn(cn, WN_HEAD);        break;
+				case  3: 
+				case  4: in2 = get_best_worn(cn, WN_BODY);        break;
+				case  5: 
+				case  6: in2 = get_best_worn(cn, WN_RHAND);       break;
+				case  7: 
+				case  8: in2 = get_best_worn(cn, WN_LHAND);       break;
+				case  9: in2 = IT_MATHCAP1  + RANDOM(2)*2;        break;
+				case 10: 
+				case 11: in2 = IT_CH_FOOL   + RANDOM(22);         break;
+				case 12: 
+				case 13: in2 = IT_CH_FOOL_R + RANDOM(22);         break;
+				case 14: in2 = rank>19?IT_POP_SSPEL:IT_POP_ISPEL; break;
+				case 15: in2 = rank>19?IT_SPOT:IT_GPOT;           break;
+				case 16: in2 = get_casino_ring();                 break;
+				case 17: in2 = IT_WP_LIFESPRIG+RANDOM(40);        break;
+				case 18: in2 = IT_WP_LIFESPRIG+RANDOM(44);        break;
+				default: in2 = IT_SM_WHET+RANDOM(4);              break;
+			}
+			
+			if (in2 == IT_POP_ISPEL)
+			{
+				if (!RANDOM(4)) in2 = IT_POP_ISPEL+RANDOM(7);
+				else            in2 = IT_POP_ASPEL+RANDOM(7);
+			}
+			if (in2 == IT_POP_SSPEL)
+			{
+				if (!RANDOM(4)) in2 = IT_POP_SSPEL+RANDOM(7);
+				else            in2 = IT_POP_ISPEL+RANDOM(7);
+			}
+			if (in2 == IT_GPOT && RANDOM(4)) in2 = IT_RPOT;
+			if (in2 == IT_SPOT && RANDOM(4)) in2 = IT_GPOT;
+			
+			if (in2<=0 || in2>=MAXTITEM) in2 = IT_POT_RAIN;
+			
+			in2 = get_special_item(cn, in2, 0, 0, 0);
+			
+			if (it[in2].placement)
+			{
+				it[in2].attrib[RANDOM(5)][I_P] += 2 * IS_TWOHAND(in2)?2:1;
+				it[in2].flags |= IF_AUGMENTED;
+			}
+			
+			god_give_char(in2, cc);
+			it[in2].season = ch[cn].season;
+		}
+		
+		do_look_char(cn, cc, 0, 0, 1);
+		
+		{	// Contract progress
+			if (!it[in].data[3] && (CONT_SCEN(cn)==6 || CONT_SCEN(cn)==16))
+			{
+				add_map_progress(CONT_NUM(cn));
+				if (CONT_PROG(cn)>=CONT_GOAL(cn)) 
+					do_char_log(cn, 2, "That's all of them! You're good to go!\n");
+				else
+					do_char_log(cn, 1, "%d down, %d to go.\n", CONT_PROG(cn), (CONT_GOAL(cn)-CONT_PROG(cn)));
+			}
+			else if (CONT_SCEN(cn)==6 || CONT_SCEN(cn)==16)
+			{
+				do_char_log(cn, 1, "%d down, %d to go.\n", CONT_PROG(cn), (CONT_GOAL(cn)-CONT_PROG(cn)));
+			}
+			
+			it[in].skill[it[in].data[3]][I_I] = cn/100;
+			it[in].skill[it[in].data[3]][I_A] = cn%100;
+			it[in].data[3]++;
+			
+			if (it[in].data[3] >= it[in].data[2]) 
+				return 1;
+			else
+				return 0;
+		}
+	}
+	else if (rank <= 8) 			// Sergeants
 	{
 		switch (RANDOM(12-tier)+tier*2)
 		{

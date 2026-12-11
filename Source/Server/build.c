@@ -7629,9 +7629,8 @@ int add_map_chest(int x, int y, int mission, int goal, int rank, int tier, int n
 		it[co].data[0] = rank;
 		it[co].data[1] = tier;
 		it[co].data[2] = ngm;
+		it[co].data[4] = mission;
 	}
-	
-	// todo: ~ of Curios
 	
 	return goal;
 }
@@ -7639,13 +7638,11 @@ int add_map_chest(int x, int y, int mission, int goal, int rank, int tier, int n
 int add_map_shrine(int x, int y, int mission, int goal, int rank, int tier, int cont_in, int tarot, int ngm, int cc)
 {
 	int co = build_item(MM_SHRINE, x, y);
-	int i;
 	
 	if (co)
 	{
 		if (mission==MM_M_FASH) goal++;
-		i = RANDOM(3);
-		switch (i)
+		switch (RANDOM(3))
 		{
 			case  1:	it[co].sprite[I_I] = 16812; it[co].data[0] = 1; break;
 			case  2:	it[co].sprite[I_I] = 16813; it[co].data[0] = 2; break;
@@ -7661,9 +7658,22 @@ int add_map_shrine(int x, int y, int mission, int goal, int rank, int tier, int 
 		it[co].data[8] = cc;
 	}
 	
-	// todo: ~ of Zealotry
-	
 	return goal;
+}
+
+int get_random_scroll(int co)
+{
+	int m = getrank(co);
+	static int item1[] = { IT_RD_HP, IT_RD_MP };
+	static int item2[] = { IT_RD_BRV, IT_RD_WIL, IT_RD_INT, IT_RD_AGL, IT_RD_STR };
+	static int item3[] = { IT_OS_BRV, IT_OS_WIL, IT_OS_INT, IT_OS_AGL, IT_OS_STR, IT_OS_SK };
+	
+	if (m<=14)
+		return item1[RANDOM(sizeof(item1) / sizeof(int))];
+	else if (m<=19)
+		return item2[RANDOM(sizeof(item2) / sizeof(int))];
+	
+	return item3[RANDOM(sizeof(item3) / sizeof(int))];
 }
 
 int get_random_gemstone(void)
@@ -7916,6 +7926,41 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 	if (T_OS_TREE(cc, 3)) bgm++;  // (Cont) Army
 	if (T_OS_TREE(cc,11)) bgm++;  // (Cont) Swarm
 	if (T_OS_TREE(cc, 6)) bcl++;  // (Cont) Scholar
+	
+	if (mission==MM_M_SURV) switch (RANDOM(4)) // ~ of Survival -- force a 'cold' tileset for flavor
+	{
+		case  1: f =  7; break;
+		case  2: f = 14; break;
+		case  3: f = 32; break;
+		default: f = 39; break;
+	}
+	
+	if (mission==MM_M_STEA) switch (RANDOM(23)) // ~ of Stealth -- force an 'indoor' tileset for flavor
+	{
+		case  1: f =  1; break;
+		case  2: f =  2; break;
+		case  3: f =  3; break;
+		case  4: f =  6; break;
+		case  5: f =  9; break;
+		case  6: f = 10; break;
+		case  7: f = 11; break;
+		case  8: f = 12; break;
+		case  9: f = 14; break;
+		case 10: f = 16; break;
+		case 11: f = 17; break;
+		case 12: f = 19; break;
+		case 13: f = 20; break;
+		case 14: f = 22; break;
+		case 15: f = 23; break;
+		case 16: f = 24; break;
+		case 17: f = 31; break;
+		case 18: f = 32; break;
+		case 19: f = 33; break;
+		case 20: f = 34; break;
+		case 21: f = 37; break;
+		case 22: f = 38; break;
+		default: f = 39; break;
+	}
 	
 	uw = RANDOM(4);
 	
@@ -8197,18 +8242,36 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									// Legendary Enemy ~ of reflection
 									else if (mission==MM_M_REFL && art_rng == art_set)
 									{
-										// todo: reflection code
-										// todo: give scroll
+										if ((co = do_create_mirror_image(cc, x, y)))
+										{
+											ch[co].data[CHD_GROUP  ]  = 1100;
+											ch[co].data[CHD_GROUP+1]  = 1100;
+											ch[co].data[MCD_PROTECT]  = 1100;
+											ch[co].data[MCD_WALKTIME] =  200;
+											ch[co].data[MCD_WALKDIST] =    6;
+											
+											if ((in2 = god_create_item(get_random_scroll(co))))
+											{
+												if (it[in2].temp==IT_OS_SK) 
+													it[in2].data[1] = RANDOM(50);
+												god_give_char(in2, co);
+											}
+										}
 									}
 									// Extra chests ~ of survival
-									else if (mission==MM_M_SURV && (art_rng == art_set || art_rng+3 == art_set))
+									else if (mission==MM_M_SURV)
 									{
-										add_map_chest(x, y, mission, goal, rank, tier, ngm);
+										if (art_rng == art_set || art_rng+3 == art_set)
+											add_map_chest(x, y, mission, goal, rank, tier, ngm);
+										else if (!(art_set%2))
+											build_drop(x, y, 1148);
 									}
 									// ~ of Zealotry ~ Extra Shrine of Augmentation
 									else if (mission==MM_M_ZEAL && art_rng == art_set)
 									{
-										// todo: shrine of augmentation
+										if (in2 = build_item(CR_AUGM, x, y))
+											it[in2].data[0] = 4;
+										goal++;
 									}
 									// ~ of Zealotry ~ Extra Rogue Enemies
 									else if (mission==MM_M_ZEAL && art_rng != art_set)
@@ -8218,8 +8281,11 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 										{
 											sprintf(ch[co].name, "Rogue %s", ch[co].name);
 											ch[co].flags |= (CF_EXTRACRIT | CF_EXTRAEXP);
-											ch[co].data[CHD_GROUP  ] += 1;
-											ch[co].data[CHD_GROUP+1] += 1;
+											ch[co].data[CHD_GROUP  ]  += 1;
+											ch[co].data[CHD_GROUP+1]  += 1;
+											ch[co].data[MCD_PROTECT]  += 1;
+											ch[co].data[MCD_WALKTIME] /= 3;
+											ch[co].data[MCD_WALKDIST] *= 3;
 										}
 									}
 									// Increment defeat-all-enemies counter, add map buffs to monster

@@ -389,6 +389,7 @@ int rank2points(int v);
 int points_tolevel(int curr_exp);
 int scale_exps(int cn, int co, int exps);
 int scale_exps2(int cn, int co_rank, int exps);
+int get_casino_ring(void);
 int change_casino_shop_item(int in);
 int get_nullandvoid(int n);
 int change_bs_shop_item(int cn, int in);
@@ -444,6 +445,8 @@ void clear_map_buffs(int cn, int flag);
 void add_map_progress(int loc);
 void add_map_goal(int loc, int v);
 int generate_map_enemy(int cn, int temp, int kin, int xx, int yy, int base, int affix, int tarot);
+void do_copy_item_specs(int in, int in2, int destroy);
+int do_create_mirror_image(int cn, int xx, int yy);
 
 //-- skill_driver --
 void try_hit_debuff(int cn, int co, int v);

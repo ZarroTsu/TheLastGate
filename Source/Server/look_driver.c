@@ -700,7 +700,7 @@ void look_contract(int cn, int in, int desc)
 {
 	int cc, rank, tier, mission, fl, n, font;
 	int flags[NUM_MAP_POS+NUM_MAP_NEG] = {0};
-	int r1=1, r2=2, r3=3;
+	int r1a=1, r2a=2, r3a=3, r1b=1, r2b=2, r3b=3;
 	
 	if (!it[in].data[1]) it[in].data[1] = RANDOM(MSN_COUNT)+1;
 	
@@ -708,14 +708,20 @@ void look_contract(int cn, int in, int desc)
 	mission = it[in].data[1];
 	tier    = it[in].data[2];
 	
-	if (T_OS_TREE(cc, 9)) r1 = r2 = r3 = 3;  // (Cont) Binding
+	if (it[in].data[9]==1) r1a++;
+	if (it[in].data[9]==2) r2a++;
 	
-	if ((fl = it[in].data[3]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r1;
-	if ((fl = it[in].data[5]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r2;
-	if ((fl = it[in].data[7]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r3;
-	if ((fl = it[in].data[4]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r1;
-	if ((fl = it[in].data[6]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r2;
-	if ((fl = it[in].data[8]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r3;
+	if (T_OS_TREE(cc, 9)) r1a = r2a = r3a = r1b = r2b = r3b = 3;  // (Cont) Binding
+	
+	if (it[in].data[9]==3) r3b--;
+	if (it[in].data[9]==4) r2b--;
+	
+	if ((fl = it[in].data[3]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r1a;
+	if ((fl = it[in].data[5]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r2a;
+	if ((fl = it[in].data[7]) && fl > 0 && fl < NUM_MAP_POS+1) flags[fl-1] = r3a;
+	if ((fl = it[in].data[4]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r1b;
+	if ((fl = it[in].data[6]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r2b;
+	if ((fl = it[in].data[8]) && fl > 0 && fl < NUM_MAP_NEG+1) flags[fl-1+NUM_MAP_POS] = r3b;
 	
 	font = get_tier_font(tier);
 	

@@ -4110,7 +4110,7 @@ int spell_blast(int cn, int co, int power, int co_orig, int aoe)
 	}
 	else
 	{
-		if ((ch[co].flags & CF_BODY)) ;
+		if (tmp<1 && (ch[co].flags & CF_BODY)) ;
 		else if (tmp<1)
 		{
 			do_char_log(cn, 0, "You cannot penetrate %s's armor.\n", ch[co].reference);
@@ -4198,7 +4198,7 @@ int spell_obliterate(int cn, int co, int power, int aoe)
 		do_char_log(co, 1, "%s nuked you for %d HP.\n", ch[cn].name, tmp);
 	else
 	{
-		if ((ch[co].flags & CF_BODY)) ;
+		if (tmp<1 && (ch[co].flags & CF_BODY)) ;
 		else if (tmp<1)
 			do_char_log(cn, 0, "You cannot penetrate %s's armor.\n", ch[co].reference);
 		else
@@ -4241,7 +4241,7 @@ int spell_slam(int cn, int co, int power, int aoe)
 		do_char_log(co, 1, "%s smashed you for %d HP.\n", ch[cn].name, tmp);
 	else
 	{
-		if ((ch[co].flags & CF_BODY)) ;
+		if (tmp<1 && (ch[co].flags & CF_BODY)) ;
 		else if (tmp<1)
 			do_char_log(cn, 0, "You cannot penetrate %s's armor.\n", ch[co].reference);
 		else
@@ -5727,7 +5727,7 @@ int spell_cleave(int cn, int co, int power, int co_orig, int flag)
 		}
 		else
 		{
-			if ((ch[co].flags & CF_BODY)) ;
+			if (tmp<1 && (ch[co].flags & CF_BODY)) ;
 			else if (tmp<1)
 			{
 				do_char_log(cn, 0, "You cannot penetrate %s's armor.\n", ch[co].reference);
@@ -5842,7 +5842,7 @@ int spell_bash(int cn, int co, int power, int co_orig)
 	if (co_orig) hitpower = hitpower/2 + hitpower/4;
 	tmp = do_hurt(cn, co, hitpower, 5);
 	
-	if ((ch[co].flags & CF_BODY)) ;
+	if (tmp<1 && (ch[co].flags & CF_BODY)) ;
 	else if (tmp<1)
 	{
 		do_char_log(cn, 0, "You cannot penetrate %s's armor.\n", ch[co].reference);
