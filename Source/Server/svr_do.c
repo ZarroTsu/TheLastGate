@@ -4873,7 +4873,14 @@ void do_fightback(int cn)
 
 void do_deposit(int cn, int g, int s, char *topic)
 {
-	int m, v, co=0;
+	int m, n, v, temp=0, co=0;
+	
+	m = ch[cn].x + ch[cn].y * MAPX;
+	if (!(map[m].flags & MF_BANK))
+	{
+		do_char_log(cn, 0, "Sorry, deposit works only in banks.\n");
+		return;
+	}
 	
 	if (strcmp(topic, "")!=0)
 	{
@@ -4890,19 +4897,28 @@ void do_deposit(int cn, int g, int s, char *topic)
 			do_char_log(cn, 0, "That character doesn't exist.\n");
 			return;
 		}
+		for (n = 80; n<89; n++)
+		{
+			if (ch[cn].data[n]==0) continue;
+			for (m = 80; m<89; m++)
+			{
+				if (ch[co].data[m]==0) continue;
+				if (ch[cn].data[n]==ch[co].data[m])
+					temp=1;
+			}
+		}
+		if (!temp)
+		{
+			do_char_log(cn, 0, "This is not one of your characters.\n");
+			return;
+		}
 		if (ch[co].season == CURRENTSEASON && ch[cn].season != CURRENTSEASON)
 		{
 			do_char_log(cn, 0, "You're not allowed to give money to seasonal characters.\n");
 			return;
 		}
 	}
-
-	m = ch[cn].x + ch[cn].y * MAPX;
-	if (!(map[m].flags & MF_BANK))
-	{
-		do_char_log(cn, 0, "Sorry, deposit works only in banks.\n");
-		return;
-	}
+	
 	v = 100 * g + s;
 	// DB: very large numbers map to negative signed integers - so this might be confusing as well
 	if (v < 0)
@@ -4919,19 +4935,19 @@ void do_deposit(int cn, int g, int s, char *topic)
 	if (co)
 	{
 		ch[co].data[13] += v;
-
+		
 		do_update_char(cn);
 		do_update_char(co);
-
+		
 		do_char_log(cn, 1, "You deposited %dG %dS into %s's account; their new balance is %dG %dS.\n",
 					v / 100, v % 100, ch[co].name, ch[co].data[13] / 100, ch[co].data[13] % 100);
 	}
 	else
 	{
 		ch[cn].data[13] += v;
-
+		
 		do_update_char(cn);
-
+		
 		do_char_log(cn, 1, "You deposited %dG %dS; your new balance is %dG %dS.\n",
 					v / 100, v % 100, ch[cn].data[13] / 100, ch[cn].data[13] % 100);
 	}
@@ -4939,7 +4955,14 @@ void do_deposit(int cn, int g, int s, char *topic)
 
 void do_withdraw(int cn, int g, int s, char *topic)
 {
-	int m, v, co=0;
+	int m, n, v, temp=0, co=0;
+	
+	m = ch[cn].x + ch[cn].y * MAPX;
+	if (!(map[m].flags & MF_BANK))
+	{
+		do_char_log(cn, 0, "Sorry, withdraw works only in banks.\n");
+		return;
+	}
 	
 	if (strcmp(topic, "")!=0)
 	{
@@ -4956,21 +4979,30 @@ void do_withdraw(int cn, int g, int s, char *topic)
 			do_char_log(cn, 0, "That character doesn't exist.\n");
 			return;
 		}
+		for (n = 80; n<89; n++)
+		{
+			if (ch[cn].data[n]==0) continue;
+			for (m = 80; m<89; m++)
+			{
+				if (ch[co].data[m]==0) continue;
+				if (ch[cn].data[n]==ch[co].data[m])
+					temp=1;
+			}
+		}
+		if (!temp)
+		{
+			do_char_log(cn, 0, "This is not one of your characters.\n");
+			return;
+		}
 		if (ch[cn].season == CURRENTSEASON && ch[co].season != CURRENTSEASON)
 		{
 			do_char_log(cn, 0, "You're not allowed to withdraw money from out-of-season characters.\n");
 			return;
 		}
 	}
-
-	m = ch[cn].x + ch[cn].y * MAPX;
-	if (!(map[m].flags & MF_BANK))
-	{
-		do_char_log(cn, 0, "Sorry, withdraw works only in banks.\n");
-		return;
-	}
+	
 	v = 100 * g + s;
-
+	
 	if (v < 0)
 	{
 		do_char_log(cn, 0, "If you want to deposit money, then say so!\n");
@@ -4985,10 +5017,10 @@ void do_withdraw(int cn, int g, int s, char *topic)
 		}
 		ch[cn].gold += v;
 		ch[co].data[13] -= v;
-
+		
 		do_update_char(cn);
 		do_update_char(co);
-
+		
 		do_char_log(cn, 1, "You withdraw %dG %dS from %s's account; their new balance is %dG %dS.\n",
 					v / 100, v % 100, ch[co].name, ch[co].data[13] / 100, ch[co].data[13] % 100);
 	}
@@ -5001,9 +5033,9 @@ void do_withdraw(int cn, int g, int s, char *topic)
 		}
 		ch[cn].gold += v;
 		ch[cn].data[13] -= v;
-
+		
 		do_update_char(cn);
-
+		
 		do_char_log(cn, 1, "You withdraw %dG %dS; your new balance is %dG %dS.\n",
 					v / 100, v % 100, ch[cn].data[13] / 100, ch[cn].data[13] % 100);
 	}
@@ -5012,13 +5044,14 @@ void do_withdraw(int cn, int g, int s, char *topic)
 void do_balance(int cn)
 {
 	int n, in, m, tmp = 0;
-
+	
 	m = ch[cn].x + ch[cn].y * MAPX;
 	if (!(map[m].flags & MF_BANK))
 	{
 		do_char_log(cn, 0, "Sorry, balance works only in banks.\n");
 		return;
 	}
+	
 	do_char_log(cn, 1, "Your balance is %dG %dS.\n", ch[cn].data[13] / 100, ch[cn].data[13] % 100);
 	
 	for (n = 0; n<ST_PAGES*ST_SLOTS; n++) 	if ((in = st[cn].depot[n/ST_SLOTS][n%ST_SLOTS])!=0) tmp++;
@@ -5301,6 +5334,12 @@ void do_depot(int cn, char *topic)
 	int temp = 0;
 	char chname[40];
 	
+	if (!(map[ch[cn].x + ch[cn].y * MAPX].flags & MF_BANK) && !(ch[cn].flags & CF_GOD))
+	{
+		do_char_log(cn, 0, "You cannot access your depot outside a bank.\n");
+		return;
+	}
+	
 	if (strcmp(topic, "")!=0)
 	{
 		for (m=0; m<strlen(topic); m++) 
@@ -5320,12 +5359,6 @@ void do_depot(int cn, char *topic)
 			do_char_log(cn, 0, "That character doesn't exist.\n");
 			return;
 		}
-	}
-	
-	if (!(map[ch[cn].x + ch[cn].y * MAPX].flags & MF_BANK) && !(ch[cn].flags & CF_GOD))
-	{
-		do_char_log(cn, 0, "You cannot access your depot outside a bank.\n");
-		return;
 	}
 	
 	if (temp)
