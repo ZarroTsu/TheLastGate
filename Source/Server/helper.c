@@ -5397,6 +5397,9 @@ void do_copy_item_specs(int in, int in2, int destroy)
 	
 	it[in2].flags              = it[in].flags;
 	
+	it[in2].sprite[I_I]        = it[in].sprite[I_I];
+	it[in2].sprite[I_A]        = it[in].sprite[I_A];
+	
 	if (destroy)
 		it[in2].flags         |= IF_DESTROYME;
 	
@@ -5438,7 +5441,7 @@ int do_create_mirror_image(int cn, int xx, int yy)
 		ch[co].skill[n][3] = ch[cn].skill[n][3];
 	}
 	
-	for (n = 0; n<13; n++) if ((tmp = ch[co].worn[n]) && (in = god_create_item(it[tmp].temp)))
+	for (n = 0; n<13; n++) if ((tmp = ch[co].worn[n]) && ((in = god_create_item(it[tmp].temp)) || (in = god_create_item(it[tmp].orig_temp))))
 	{
 		do_copy_item_specs(tmp, in, 1);
 		
