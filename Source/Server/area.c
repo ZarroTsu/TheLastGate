@@ -718,6 +718,11 @@ char *get_area(int cn, int verbose)
 			}
 		}
 	}
+	else if (CONT_NUM(cn) && (n = map[(MM_TARGETX - 10) + (MM_TARGETY + MM_TARG_OF*(CONT_NUM(cn)-1)) * MAPX].it) && it[n].driver == 113)
+	{
+		sprintf(con, "%s", it[n].name);
+		strcat(buf, con);
+	}
 	else for (n = 0; n<sizeof(area) / sizeof(area[0]); n++)
 	{
 		if (ch[cn].x>=area[n].x1 && ch[cn].y>=area[n].y1 &&

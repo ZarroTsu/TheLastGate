@@ -4089,8 +4089,8 @@ int use_soulstone_contract(int cn, int in)
 		case MM_M_MONA: sprintf(buf, "%s%s", it[in].name, CFL_U_MONA_N); break;
 		case MM_M_SURV: sprintf(buf, "%s%s", it[in].name, CFL_U_SURV_N); break;
 		case MM_M_STEA: sprintf(buf, "%s%s", it[in].name, CFL_U_STEA_N); break;
-		case MM_M_ZEAL: sprintf(buf, "%s%s", it[in].name, CFL_U_CURI_N); break;
-		case MM_M_CURI: sprintf(buf, "%s%s", it[in].name, CFL_U_ZEAL_N); break;
+		case MM_M_ZEAL: sprintf(buf, "%s%s", it[in].name, CFL_U_ZEAL_N); break;
+		case MM_M_CURI: sprintf(buf, "%s%s", it[in].name, CFL_U_CURI_N); break;
 		case MM_M_DEMO: sprintf(buf, "%s%s", it[in].name, CFL_U_DEMO_N); break;
 		case MM_M_RIFT: sprintf(buf, "%s%s", it[in].name, CFL_U_RIFT_N); break;
 		case MM_M_REFL: sprintf(buf, "%s%s", it[in].name, CFL_U_REFL_N); break;
@@ -4420,6 +4420,7 @@ void show_map_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int tier, int mi
 	for (n=0; n<NUM_MAP_POS+NUM_MAP_NEG; n++)
 	{
 		if (flags[n]) break;
+		if (mission>10) break;
 	}
 	if (n==NUM_MAP_POS+NUM_MAP_NEG) 
 	{
