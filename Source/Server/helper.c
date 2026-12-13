@@ -4504,7 +4504,8 @@ void clear_map_buffs(int cn, int flag)
 	for (n = 0; n<MAXBUFFS; n++)	// Remove map buffs/debuffs
 	{
 		if ((in = ch[cn].spell[n])==0)	continue;
-		if (bu[in].temp >= 104 && bu[in].temp <= 110 && (flag == 1 || bu[in].data[6] <= 0))
+		if (((bu[in].temp >= 104 && bu[in].temp <= 110) || bu[in].temp == SK_FROSTBITE || bu[in].temp == SK_OPPRESSED2) 
+			&& (flag == 1 || bu[in].data[6] <= 0))
 		{
 			bu[in].used = USE_EMPTY;
 			ch[cn].spell[n] = 0;
@@ -5476,7 +5477,6 @@ int do_create_mirror_image(int cn, int xx, int yy)
 	
 	ch[co].kindred    &= ~KIN_CLANGORN;
 	ch[co].kindred    &= ~KIN_CLANKWAI;
-	ch[co].kindred    |=  KIN_MONSTER;
 	
 	ch[co].sprite      = ch[cn].sprite;
 	

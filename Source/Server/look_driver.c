@@ -755,7 +755,7 @@ void look_contract(int cn, int in, int desc)
 		default: break;
 	}
 	do_char_log(cn, 1, " \n");
-	if (desc || it[in].data[3])	show_map_flags(cn, flags, tier, mission);
+	if (desc || it[in].data[3] || mission>10) show_map_flags(cn, flags, tier, mission);
 	if (desc) do_char_log(cn, font, "%s\n", it[in].description);
 	look_god_details(cn, in);
 }

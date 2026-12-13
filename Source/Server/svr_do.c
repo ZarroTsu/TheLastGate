@@ -13995,7 +13995,9 @@ void do_regenerate(int cn)
 				// Frostbite debuff -- alleviate if outside of blizzard
 				if (bu[in].temp==SK_FROSTBITE)
 				{
-					if ((!IS_IN_BLIZZ(ch[cn].x, ch[cn].y) && !CONT_NUM(cn)) || bu[in].data[2] == 0)
+					if (!IS_PLAYER(cn) && globs->ticker%5 == 0)
+						bu[in].data[1]++;
+					else if ((!IS_IN_BLIZZ(ch[cn].x, ch[cn].y) && !CONT_NUM(cn)) || bu[in].data[2] == 0)
 						bu[in].data[1] -= 10;
 					else
 						bu[in].data[1]++;

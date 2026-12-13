@@ -7642,7 +7642,7 @@ int add_map_shrine(int x, int y, int mission, int goal, int rank, int tier, int 
 	if (co)
 	{
 		if (mission==MM_M_FASH) goal++;
-		switch (RANDOM(3))
+		switch (1+RANDOM(3))
 		{
 			case  1:	it[co].sprite[I_I] = 16812; it[co].data[0] = 1; break;
 			case  2:	it[co].sprite[I_I] = 16813; it[co].data[0] = 2; break;
@@ -7721,17 +7721,17 @@ int forge_magic_gear(int cn)
 	};
 	
 	// Helmet
-	in = RANDOM(sizeof(helm) / sizeof(int));
+	in = helm[RANDOM(sizeof(helm) / sizeof(int))];
 	in = ch[cn].worn[WN_HEAD] = get_special_item(cn, in, 0, 0, 0);
 	it[in].carried = cn; it[in].season = ch[cn].season;
 	
 	// Body
-	in = RANDOM(sizeof(body) / sizeof(int));
+	in = body[RANDOM(sizeof(body) / sizeof(int))];
 	in = ch[cn].worn[WN_BODY] = get_special_item(cn, in, 0, 0, 0);
 	it[in].carried = cn; it[in].season = ch[cn].season;
 	
 	// Weapon
-	in = RANDOM(sizeof(weap) / sizeof(int));
+	in = weap[RANDOM(sizeof(weap) / sizeof(int))];
 	in = get_special_item(cn, in, 0, 0, 0);
 	if (IS_WPSHIELD(in) || IS_WPDUALSW(in))
 	{
@@ -8376,7 +8376,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 					ADD_FX_GMAGIC(ch[co].x, ch[co].y);
 					
 					do_mission_log(co, mission, rank, tier);
-					if (flags) show_map_flags(co, flags, tier, mission);
+					if (flags || mission>10) show_map_flags(co, flags, tier, mission);
 					add_player_flags(co, flags, mission, tier);
 				}
 			}
@@ -8392,7 +8392,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 		ADD_FX_GMAGIC(ch[cn].x, ch[cn].y);
 		
 		do_mission_log(cn, mission, rank, tier);
-		if (flags) show_map_flags(cn, flags, tier, mission);
+		if (flags || mission>10) show_map_flags(cn, flags, tier, mission);
 		add_player_flags(cn, flags, mission, tier);
 	}
 	else
