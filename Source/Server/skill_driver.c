@@ -1160,7 +1160,7 @@ int aoe_driver(int cn, int cz, int co_orig, int intemp, int power, int prox_powe
 		// Nothing to hit?
 		if (!count && !no_target)
 		{ 
-			if (co_orig==ch[cn].data[PCD_SHADOWCOPY] || co_orig==ch[cn].data[PCD_COMPANION])
+			if (co_orig && (co_orig==ch[cn].data[PCD_SHADOWCOPY] || co_orig==ch[cn].data[PCD_COMPANION]))
 			{ 
 				do_char_log(cn, 0, "You stop yourself from %s your companion. That would be silly.\n", splog[intemp].act);
 				return -1;
