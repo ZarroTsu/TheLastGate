@@ -657,7 +657,7 @@ int face_target(int cn, int co)
 
 int get_target(int cn, int cnts, int buff, int redir, int cost, int in, int usemana, int power, int d20)
 {
-	int m, co = 0, aoe_spell = 0, need_combat = 0, cc=0, cleaslas=0;
+	int m, co = 0, aoe_spell = 0, need_combat = 0, cc=0;
 	char buf[50];
 	strcpy(buf, ch[cn].reference); buf[0] = toupper(buf[0]);
 	
@@ -695,19 +695,18 @@ int get_target(int cn, int cnts, int buff, int redir, int cost, int in, int usem
 		return 0;
 	}
 	
-	cleaslas = do_get_iflag(cn, SF_SIGN_SLAS);
-	
-	if ((in==SK_CLEAVE && !cleaslas) || in==SK_SHIELD || (in==SK_WEAKEN && !CAN_BRAV_PROX(cn)))
+	if (in==SK_CLEAVE || in==SK_SHIELD || (in==SK_WEAKEN && !CAN_BRAV_PROX(cn)))
 		need_combat = 1;
 	
 	if (!buff)
 	{
 		// AoE spells forgo failing since there may be targets handled by aoe_driver
-		if (cn==co && !(ch[cn].flags & CF_AREA_OFF) && (IS_AOESKILL(in) || (in==SK_CLEAVE && cleaslas))) ;
+		if (cn==co && !(ch[cn].flags & CF_AREA_OFF) && IS_AOESKILL(in)) ;
 		else if (cn==co)
 		{
 			if (need_combat)
 			{
+				if (in==SK_CLEAVE && do_get_iflag(cn, SF_SIGN_SLAS)) return 0;
 				do_char_log(cn, 0, 
 				"But you're not fighting anybody!\n");
 			}
@@ -5802,10 +5801,13 @@ void skill_cleave(int cn)
 	
 	// Get hit target - return on failure
 	if (!(co = get_target(cn, 0, 0, 0, cost, SK_CLEAVE, 0, power, 0)))
-		return;
+	{
+		if (!do_get_iflag(cn, SF_SIGN_SLAS))
+			return;
+	}
 	
 	// Cleave valid target
-	if (cn!=co && co!=ch[cn].data[PCD_SHADOWCOPY] && co!=ch[cn].data[PCD_COMPANION])
+	if (co && cn!=co && co!=ch[cn].data[PCD_SHADOWCOPY] && co!=ch[cn].data[PCD_COMPANION])
 	{
 		avgdmg = spell_cleave(cn, (co_orig = co), power, 0, 0);
 		count = hit = 1;
@@ -5814,7 +5816,7 @@ void skill_cleave(int cn)
 	if (do_get_iflag(cn, SF_SIGN_SLAS)) // AoE from Signet
 	{
 		if ((hit = aoe_driver(cn, cn, co, SK_CLEAVE, power, (GET_PROX(cn) + power)/2, count, hit, avgdmg)) < 0) return;
-		if (co_orig != co) ADD_FX_CMAGIC(ch[cn].x, ch[cn].y);
+		if (co && co_orig != co) ADD_FX_CMAGIC(ch[cn].x, ch[cn].y);
 	}
 	
 	// Zephyr proc
@@ -6616,9 +6618,9 @@ int zephyr_check(int cn, int co, int cz, int tarot)
 {
 	int in, power;
 	
-	if (!do_surround_check(cn, co, 1))             return 0;
-	if (!do_char_can_see(cn, co, 0))               return 0;
-	if (IS_NOMAGIC(co))                            return 0;
+	if (co && !do_surround_check(cn, co, 1))       return 0;
+	if (co && !do_char_can_see(cn, co, 0))         return 0;
+	if (co && IS_NOMAGIC(co))                      return 0;
 	if (tarot==0 &&  do_get_iflag(cn, SF_DEATH_R)) return 0;
 	if (tarot==1 && !do_get_iflag(cn, SF_DEATH_R)) return 0;
 	
