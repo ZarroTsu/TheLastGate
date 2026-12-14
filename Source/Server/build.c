@@ -9115,7 +9115,7 @@ int build_new_house(int cn, int layout)
 		switch (n)
 		{
 			case PLH_BLANK:
-				build_plh_plants(x, y, PHD_GRASS);
+				build_plh_plants(x, y, 0);
 				build_drop(x, y, 0x20000000 | PHD_GRASS);
 				break;
 			case PLH_TREE:
