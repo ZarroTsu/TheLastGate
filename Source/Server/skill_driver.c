@@ -2169,9 +2169,6 @@ int add_spell(int cn, int new_in)
 				{
 					if ((old_temp==SK_ARIA || old_temp==SK_ARIA2))
 					{
-						if ((IS_PLAYER(bu[old_in].data[0]) || IS_PLAYER(bu[new_in].data[0])) 
-							&& (bu[old_in].data[0] != bu[new_in].data[0]) 
-							&& (bu[old_in].data[3] != bu[new_in].data[3])) continue;
 						if ((bu[old_in].data[3] != bu[new_in].data[3])) continue;
 						
 						bu[old_in].duration         = bu[old_in].active = bu[new_in].duration;
