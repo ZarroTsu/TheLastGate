@@ -137,7 +137,7 @@ void step_oppressed(int cn, int fl)
 	}
 }
 
-void step_blizzard(int cn)
+void step_blizzard(int cn, int flag)
 {
 	int in, x, y, m, nearfire=0;
 	
@@ -154,7 +154,7 @@ void step_blizzard(int cn)
 	m = XY2M(ch[cn].x, ch[cn].y);
 	
 	// If we're indoors and not near a fire, do nothing
-	if ((map[m].flags & MF_INDOORS) && !nearfire) return;
+	if (!flag && (map[m].flags & MF_INDOORS) && !nearfire) return;
 	
 	if ((in = has_buff(cn, SK_FROSTBITE)))
 	{
@@ -262,7 +262,7 @@ void step_dw(int cn)
 
 void plr_map_set(int cn)        // set character to map and remove target character
 {
-	int m, n, in, ret, x, y;
+	int m, n, in, ret, x, y, mission=0;
 	int to_x, to_y;
 	int x_offset=0, y_offset=0;
 	
@@ -365,19 +365,21 @@ void plr_map_set(int cn)        // set character to map and remove target charac
 		}
 		else if (IS_SANEPLAYER(cn) || IS_PLAYER_COMP(cn))
 		{
+			if ((CONT_NUM(cn) && (in = map[(MM_TARGETX - 10) + (MM_TARGETY + MM_TARG_OF*(CONT_NUM(cn)-1)) * MAPX].it) && it[in].driver == 113))
+				mission = it[in].data[1];
+			
 			x = ch[cn].x;
 			y = ch[cn].y;
 			if (IS_IN_SUN(x, y))                step_desertfloor(cn); // Heatstroke for lab 6 & Volcano
 			else if (IS_IN_VANTA(x, y))         step_vantablack(cn);
 			else if (IS_IN_DW(x, y))            step_dw(cn);
 			else if ((n = IS_IN_AQUE(x, y)))    step_oppressed(cn, n);
-			else if (IS_IN_BLIZZ(x, y))         step_blizzard(cn);
-			else if (CONT_NUM(cn)&&CONT_SCEN(cn)==MM_M_SURV) 
-				step_blizzard(cn);
+			else if (IS_IN_BLIZZ(x, y))         step_blizzard(cn, 0);
+			else if (mission==MM_M_SURV)        step_blizzard(cn, 1);
 			//else if ((n = IS_IN_ABYSS(x, y))) step_oppressed(cn, n);
 		}
 		else if (!IS_PLAYER(cn) && has_buff(cn, SK_FROSTBITE))
-			step_blizzard(cn);
+			step_blizzard(cn, 1);
 		
 		if ((map[m].flags & MF_TAVERN) && (ch[cn].flags & (CF_PLAYER)))
 		{

@@ -13997,14 +13997,14 @@ void do_regenerate(int cn)
 				{
 					if (!IS_PLAYER(cn) && globs->ticker%5 == 0)
 						bu[in].data[1]++;
-					else if ((!IS_IN_BLIZZ(ch[cn].x, ch[cn].y) && !CONT_NUM(cn)) || bu[in].data[2] == 0)
+					else if ((IS_PLAYER(cn) && !IS_IN_BLIZZ(ch[cn].x, ch[cn].y) && !CONT_NUM(cn)) || bu[in].data[2] == 0)
 						bu[in].data[1] -= 10;
-					else
+					else if (IS_PLAYER(cn))
 						bu[in].data[1]++;
 					
 					tmp = bu[in].power;
 					
-					if ((bu[in].power = min((bu[in].data[1]+(SP_DUR_FROSTBITE/2))/SP_DUR_FROSTBITE, 9999)) <= 0)
+					if ((bu[in].power = max(0, min((bu[in].data[1]+(SP_DUR_FROSTBITE/2))/SP_DUR_FROSTBITE, 9999))) <= 0)
 					{
 						if (!IS_PLAYER(cn))
 							bu[in].power = 1;
