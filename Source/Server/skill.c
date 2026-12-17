@@ -417,8 +417,8 @@ struct sk_tree sk_tree[10][12]={
 		  6657,                            "" },
 		{ "Serenity",                      "10%% increased total Cooldown Rate.",
 		  6677,                            "" },
-		{ "Destroyer",                     "Your Blast spell repeats an additional time ",
-		  6676,                            "at the end of its cooldown." },
+		{ "Destroyer",                     "Your Blast spell hits an additional nearby ",
+		  6676,                            "target when its cooldown expires." },
 		//"         '         '         ", "         '         '         '         '      "
 		{ "Psychosis",                     "1%% increased power of Pulse for every 10 ",
 		  6679,                            "total Intuition." },
