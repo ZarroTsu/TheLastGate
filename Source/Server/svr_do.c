@@ -14018,9 +14018,18 @@ void do_regenerate(int cn)
 					}
 					else
 					{
-						bu[in].hp   = -(bu[in].data[1]/ 7);
-						bu[in].end  = -(bu[in].data[1]/29);
-						bu[in].mana = -(bu[in].data[1]/13);
+						if (!IS_PLAYER(cn))
+						{
+							bu[in].hp   = -(min(bu[in].data[1]/ 7, ch[cn].hp[5]/4));
+							bu[in].end  = -(min(bu[in].data[1]/29, ch[cn].end[5]/4));
+							bu[in].mana = -(min(bu[in].data[1]/13, ch[cn].mana[5]/4));
+						}
+						else
+						{
+							bu[in].hp   = -(bu[in].data[1]/ 7);
+							bu[in].end  = -(bu[in].data[1]/29);
+							bu[in].mana = -(bu[in].data[1]/13);
+						}
 						
 						if (bu[in].power != tmp)
 							do_update_char(cn);

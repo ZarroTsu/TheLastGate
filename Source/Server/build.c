@@ -7874,6 +7874,11 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 		{
 			it[cont_in].data[n] = it[inc].data[n];
 		}
+		
+		// Copy name for area.c purposes
+		sprintf(buf, "R%d %s", rank, it[inc].name);
+		strncpy(it[cont_in].name, buf, 39);
+		it[cont_in].name[39] = 0;
 	}
 	
 	// 3) Generate the map

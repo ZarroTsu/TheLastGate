@@ -527,7 +527,7 @@ extern char *at_short[];
 #define CFL_U_MONA_1	"  Players and non-Divine enemies are Oppressed.\n"
 #define CFL_U_MONA_2	"  Divine enemies award additional Contract Pts.\n"
 #define CFL_U_SURV_N	" of Survival"
-#define CFL_U_SURV_1	"  Players and non-Cruel enemies are frostbitten.\n"
+#define CFL_U_SURV_1	"  Players and non-Cruel enemies have frostbite.\n"
 #define CFL_U_SURV_2	"  Area contains additional chests.\n"
 #define CFL_U_STEA_N	" of Stealth"
 #define CFL_U_STEA_1	"  Enemies are Stigmatic.\n"
