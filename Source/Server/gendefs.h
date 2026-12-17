@@ -418,6 +418,7 @@
 #define SK_EXH_HASTE		(TICKS / 2)
 #define SK_EXH_FOCUS		(TICKS / 2)
 #define SK_EXH_RECALL		(TICKS / 2)
+#define SK_EXH_RALLY		(TICKS / 2)
 #define SK_EXH_ZEPHYR		(TICKS / 2)
 #define SK_EXH_PACT			(TICKS / 2)
 #define SK_EXH_PULSE		(TICKS / 2)
