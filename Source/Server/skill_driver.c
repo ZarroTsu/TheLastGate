@@ -3682,13 +3682,13 @@ void skill_warcry(int cn, int ghostcry)
 	if (do_get_iflag(cn, SF_EMPERO_R))
 	{
 		skill_rally(cn, power);
+		add_exhaust(cn, SK_EXH_RALLY);
 	}
 	else
 	{
 		if (aoe_driver(cn, cn, 0, SK_WARCRY, power, (GET_PROX(cn) + power)/2, 0, 0, 0) < 0) return;
+		add_exhaust(cn, SK_EXH_WARCRY + TICKS * power/80);
 	}
-	
-	add_exhaust(cn, SK_EXH_WARCRY + TICKS * power/80);
 }
 
 #define ITEM_INFO_MSG0	"%-16.16s    %+2d\n"
