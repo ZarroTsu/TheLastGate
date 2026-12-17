@@ -727,7 +727,7 @@ int npc_stunrun_high(int cn)
 		
 		if (ch[cn].data[22]==0)  // staying at home
 		{
-			if ((in = ch[cn].citem))
+			if ((in = ch[cn].citem) && ch[cn].temp != 350)
 			{
 				ch[cn].citem = 0;
 				it[in].used  = USE_EMPTY;
