@@ -6660,12 +6660,14 @@ int use_crystal_ball(int cn, int in)
 	}
 	
 	// This item cannot be 'improved'
-	if (!(in3 = smith_grade_in(in2)))
+	if (!(in3 = smith_grade_in(in2)) && it[in2].temp!=IT_WP_LAMEDARG)
 	{
 		if (co) do_sayx(co, "I'm sorry %s, but it seems this item has no future tales to tell...", ch[cn].name);
 		if (co) do_sayx(co, "Perhaps you might find something more interesting later...? Ee-he-he...");
 		return 1;
 	}
+	
+	if (it[in2].temp==IT_WP_LAMEDARG) in3 = IT_WP_EXCALIBUR;
 	
 	// Assume the held item can be improved.
 	if (in3 = god_create_item(in3))
