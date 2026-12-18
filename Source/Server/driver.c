@@ -4594,7 +4594,7 @@ void stronghold_mage_driver_ver2(int cn)
 {
 	int candleA, candleB, candleC, candleD, candleE;
 	int spawnX, spawnY, magenum=0, groupnum=601;
-	int p=0, n, m, j, in=0, co=0;
+	int p=0, n, m, j, k, in=0, co=0;
 	int cw[4] = {0};
 	
 	if (!(globs->flags & GF_STRONGHOLD)) return;
@@ -4746,6 +4746,7 @@ void stronghold_mage_driver_ver2(int cn)
 			if (is_inline(n, magenum)) 
 			{
 				do_char_log(n, 3, " --- WAVE %d BEGINS --- \n", ch[cn].data[1]);
+				ch[n].data[26] = 0;
 			}
 		}
 	}
@@ -4787,7 +4788,7 @@ void stronghold_mage_driver_ver2(int cn)
 	}
 	else
 	{
-		for (n = 1; n<MAXCHARS; n++) 
+		for (n=1, k=0; n<MAXCHARS; n++) 
 		{
 			if (ch[n].used==USE_EMPTY) continue;
 			if (!IS_PLAYER(n)) continue;
@@ -4796,7 +4797,9 @@ void stronghold_mage_driver_ver2(int cn)
 				do_char_log(n, 3, " --- WAVE %d ENDS --- \n", ch[cn].data[1]);
 				if (ch[n].data[26])
 				{
-					j = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*3/2+ch[n].data[26]*(magenum==3?4:magenum);
+					j = min(ch[cn].data[4], ch[n].data[26])*(magenum==3?4:magenum);
+					k = max(k, j);
+					j = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*3/2+j;
 					ch[n].data[26] = 0;
 					chlog(n, "Gets %d BSP", j);
 					ch[n].bs_points += j;
@@ -4807,23 +4810,23 @@ void stronghold_mage_driver_ver2(int cn)
 		}
 		if ((in = map[candleA].it) && !it[in].active)
 		{
-			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+ch[n].data[26]*(magenum==3?4:magenum);
+			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+k;
 		}
 		if ((in = map[candleB].it) && !it[in].active)
 		{
-			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+ch[n].data[26]*(magenum==3?4:magenum);
+			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+k;
 		}
 		if ((in = map[candleC].it) && !it[in].active)
 		{
-			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+ch[n].data[26]*(magenum==3?4:magenum);
+			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+k;
 		}
 		if ((in = map[candleD].it) && !it[in].active)
 		{
-			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+ch[n].data[26]*(magenum==3?4:magenum);
+			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+k;
 		}
 		if ((in = map[candleE].it) && !it[in].active)
 		{
-			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+ch[n].data[26]*(magenum==3?4:magenum);
+			it[in].data[1] = ch[cn].data[1]*ch[cn].data[1]*(magenum==3?4:magenum)*2+k;
 		}
 		
 		ch[cn].data[1]++;

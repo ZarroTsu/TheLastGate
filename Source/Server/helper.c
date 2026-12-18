@@ -4501,7 +4501,10 @@ void clear_map_buffs(int cn, int flag)
 {
 	int in, n;
 	if (IS_PLAYER(cn))
+	{
 		ch[cn].data[41] = 0;		// Reset active map number
+		ch[cn].data[26] = 0;		// Reset casino/stronghold wave data (just in case)
+	}
 	for (n = 0; n<MAXBUFFS; n++)	// Remove map buffs/debuffs
 	{
 		if ((in = ch[cn].spell[n])==0)	continue;
