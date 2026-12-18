@@ -3217,6 +3217,8 @@ int use_create_map_nme(int cn, int tier, int in, int base, int tarot, int x, int
 	return co;
 }
 
+int get_pent_value(int pnum);
+
 int use_map_pentigram(int cn, int in)
 {
 	int co, cc, bf, tier, cont_in, base, tarot, x, y, m, n, in2;
@@ -3268,7 +3270,7 @@ int use_map_pentigram(int cn, int in)
 		if (CONT_PROG(cn)>=CONT_GOAL(cn)) 
 		{
 			do_char_log(cn, 2, "That's all of them! You're good to go!\n");
-			do_give_exp(cn, get_pent_value(base*3+RANDOM(base*2)-RANDOM(base))*CONT_SCEN(cn)==17?5:1, 0, -1, 0);
+			do_give_exp(cn, get_pent_value(tier*9)*(CONT_SCEN(cn)==17?7:3), 0, -1, 0);
 		}
 	}
 	

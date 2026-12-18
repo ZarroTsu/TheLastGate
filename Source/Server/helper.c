@@ -3348,7 +3348,8 @@ int apply_soulstone(int cn, int in, int in2, int msg) // in2 is the soulstone
 	it[in].value -= 1;
 	it[in].power += rank * 5 + max(0, (rank-1) * 5) + max(0, (rank-2) * 5) + max(0, (rank-3) * 5) + max(0, (rank-4) * 5) + max(0, (rank-5) * 5);
 	
-	do_char_log(cn, 7, "You enhanced the %s with a level %d soulstone.\n", it[in].name, rank);
+	if (msg)
+		do_char_log(cn, 7, "You enhanced the %s with a level %d soulstone.\n", it[in].name, rank);
 	
 	use_consume_item(cn, in2, 0);
 	
