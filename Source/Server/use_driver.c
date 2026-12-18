@@ -242,6 +242,8 @@ int use_create_item(int cn, int in)
 	if (it[in2].temp==IT_COMMAND3) do_area_log(0, 0, ch[cn].x, ch[cn].y, 7, "Thou shalt not see beyond torchlight.\n");
 	if (it[in2].temp==IT_COMMAND4) do_area_log(0, 0, ch[cn].x, ch[cn].y, 7, "Thou shalt not pass between two golden candles.\n");
 	
+	if (it[in2].temp==2505 && CONT_SCEN(cn)==14) it[in2].value *= 5;
+	
 	if (it[in2].driver==48) it[in2].stack = it[in2].data[2];
 
 	if (it[in].driver==54)
@@ -3161,15 +3163,8 @@ int use_map_contract(int cn, int in)
 
 int use_map_artifact(int cn, int in)
 {
-	if (cn==0)
-	{
-		return 0;
-	}
-	if (it[in].active)
-	{
-		return 0;
-	}
-	
+	if (cn==0)                    return 0;
+	if (it[in].active)            return 0;
 	if (!use_create_item(cn, in)) return 0;
 	
 	// Contract progress

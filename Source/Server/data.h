@@ -1458,7 +1458,7 @@ struct sk_tree
 #define MM_M_FORG		11
 #define MM_M_MONA		12
 #define MM_M_SURV		13
-#define MM_M_STEA		14
+#define MM_M_DARK		14
 #define MM_M_ZEAL		15
 #define MM_M_CURI		16
 #define MM_M_DEMO		17

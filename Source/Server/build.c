@@ -7452,7 +7452,7 @@ void do_mission_log(int cn, int mission, int rank, int tier)
 		case MM_M_FORG: do_char_log(cn, font, MSN_11 " (Rank: %2d)\n", rank); break;
 		case MM_M_MONA: do_char_log(cn, font, MSN_12 " (Rank: %2d)\n", rank); break;
 		case MM_M_SURV: do_char_log(cn, font, MSN_13 " (Rank: %2d)\n", rank); break;
-		case MM_M_STEA: do_char_log(cn, font, MSN_14 " (Rank: %2d)\n", rank); break;
+		case MM_M_DARK: do_char_log(cn, font, MSN_14 " (Rank: %2d)\n", rank); break;
 		case MM_M_ZEAL: do_char_log(cn, font, MSN_15 " (Rank: %2d)\n", rank); break;
 		case MM_M_CURI: do_char_log(cn, font, MSN_16 " (Rank: %2d)\n", rank); break;
 		case MM_M_DEMO: do_char_log(cn, font, MSN_17 " (Rank: %2d)\n", rank); break;
@@ -7546,12 +7546,11 @@ void add_monster_flags(int cc, int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int m
 		
 		add_spell(cn, bf);
 	}
-	// Stealth
-	if (mission==MM_M_STEA && (bf = make_new_buff(cn, 109, BUF_SPR_STIGM, 300, SP_DUR_MAPMOD, 0)))
+	// Darkness
+	if (mission==MM_M_DARK && (bf = make_new_buff(cn, 110, BUF_SPR_STIGM, 300, SP_DUR_MAPMOD, 0)))
 	{
-		strcpy(bu[bf].name, "* Stigmatism");
-		bu[bf].skill[SK_PERCEPT] = -(M_SK(cn, SK_PERCEPT)*RATE_N_PLST/100);
-		bu[bf].gethit_dam = 20 + tier*10;
+		strcpy(bu[bf].name, "* Darkness");
+		bu[bf].skill[SK_PERCEPT] = -(125);
 		bu[bf].data[4] = 1; add_spell(cn, bf);
 	}
 	do_update_char(cn);
@@ -7609,6 +7608,13 @@ void add_player_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int mission, i
 		bu[bf].data[2] = 1;
 		
 		add_spell(cn, bf); do_char_log(cn, 0, "The cold is overwhelming.\n");
+	}
+	// Darkness
+	if (mission==MM_M_DARK && (bf = make_new_buff(cn, 110, BUF_SPR_STIGM, 300, SP_DUR_MAPMOD, 0)))
+	{
+		strcpy(bu[bf].name, "* Darkness");
+		bu[bf].skill[SK_PERCEPT] = -(125);
+		bu[bf].data[4] = 1; add_spell(cn, bf);
 	}
 }
 
@@ -7802,7 +7808,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 		case MM_M_FORG: break;									//11 : of forging (Defeat all enemies)
 		case MM_M_MONA: mdiv = RANDOM(7)+1; break;				//12 : of monarchy (Defeat a divine enemy)
 		case MM_M_SURV:           art_rng = RANDOM(3); break;	//13 : of survival (Defeat a cruel enemy)
-		case MM_M_STEA: goal = 1; art_rng = RANDOM(6); break;	//14 : of stealth (Find the artifact)
+		case MM_M_DARK: goal = 1; art_rng = RANDOM(6); break;	//14 : of stealth (Find the artifact)
 		case MM_M_ZEAL: break;									//15 : of zealotry (Find all shrines)
 		case MM_M_CURI: break;									//16 : of curios (Find all chests)
 		case MM_M_DEMO: goal = 5; art_rng = RANDOM(6); break;	//17 : of demons (Touch all the pentagrams)
@@ -7940,7 +7946,7 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 		default: f = 39; break;
 	}
 	
-	if (mission==MM_M_STEA) switch (RANDOM(23)) // ~ of Stealth -- force an 'indoor' tileset for flavor
+	if (mission==MM_M_DARK) switch (RANDOM(23)) // ~ of Darkness -- force an 'indoor' tileset for flavor
 	{
 		case  1: f =  1; break;
 		case  2: f =  2; break;
@@ -8045,7 +8051,10 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 							build_drop(x, y, map_flavor[f].decoration[RANDOM(MAP_NUM_DECO)]);
 							break;
 						case  3: 		// Torch
-							build_drop(x, y, map_flavor[f].torch);
+							if (mission==MM_M_DARK) 
+								build_drop(x, y, map_flavor[f].decoration[RANDOM(MAP_NUM_DECO)]);
+							else
+								build_drop(x, y, map_flavor[f].torch);
 							break;
 						case  4: 		// Special Object
 							switch (s)
@@ -8302,9 +8311,12 @@ int build_new_map(int cn, int cc, int rank, int flags[NUM_MAP_POS+NUM_MAP_NEG], 
 									if (co && (mission==MM_M_DFAE || mission==MM_M_FORG)) goal++;
 									if (co) add_monster_flags(cc, co, flags, mission, tier);
 									// Artifact
-									if ((mission == MM_M_FTAR || mission==MM_M_STEA) && art_rng == art_set)
+									if ((mission == MM_M_FTAR || mission==MM_M_DARK) && art_rng == art_set)
 									{
-										build_item(MCT_ARTIFACT, x, y);
+										in2 = build_item(MCT_ARTIFACT, x, y);
+										
+										if (mission==MM_M_DARK)
+											it[in2].light[I_I] = 125;
 									}
 									// Pentagrams
 									if ((mission == MM_M_TAPN || mission == MM_M_DEMO) && art_rng != art_set)

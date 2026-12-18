@@ -4089,7 +4089,7 @@ int use_soulstone_contract(int cn, int in)
 		case MM_M_FORG: sprintf(buf, "%s%s", it[in].name, CFL_U_FORG_N); break;
 		case MM_M_MONA: sprintf(buf, "%s%s", it[in].name, CFL_U_MONA_N); break;
 		case MM_M_SURV: sprintf(buf, "%s%s", it[in].name, CFL_U_SURV_N); break;
-		case MM_M_STEA: sprintf(buf, "%s%s", it[in].name, CFL_U_STEA_N); break;
+		case MM_M_DARK: sprintf(buf, "%s%s", it[in].name, CFL_U_DARK_N); break;
 		case MM_M_ZEAL: sprintf(buf, "%s%s", it[in].name, CFL_U_ZEAL_N); break;
 		case MM_M_CURI: sprintf(buf, "%s%s", it[in].name, CFL_U_CURI_N); break;
 		case MM_M_DEMO: sprintf(buf, "%s%s", it[in].name, CFL_U_DEMO_N); break;
@@ -4478,8 +4478,8 @@ void show_map_flags(int cn, int flags[NUM_MAP_POS+NUM_MAP_NEG], int tier, int mi
 		                do_char_log(cn, 8, CFL_U_MONA_2); break;
 		case MM_M_SURV: do_char_log(cn, 8, CFL_U_SURV_1);
 		                do_char_log(cn, 8, CFL_U_SURV_2); break;
-		case MM_M_STEA: do_char_log(cn, 8, CFL_U_STEA_1);
-		                do_char_log(cn, 8, CFL_U_STEA_2); break;
+		case MM_M_DARK: do_char_log(cn, 8, CFL_U_DARK_1);
+		                do_char_log(cn, 8, CFL_U_DARK_2); break;
 		case MM_M_CURI: do_char_log(cn, 8, CFL_U_CURI_1);
 		                do_char_log(cn, 8, CFL_U_CURI_2); break;
 		case MM_M_ZEAL: do_char_log(cn, 8, CFL_U_ZEAL_1);
